@@ -1,0 +1,9 @@
+Keep the existing connection. Adding a French column to dbo.Swedish does not need a new database or a new connection string. Svenska already points at THINKPAD\SQLEXPRESS / catalog Svenska. An ALTER TABLE on that same table is enough on the SQL side.
+
+What does have to change after you add the column:
+
+Typed DataSet (SvenskaDataSet.xsd / TableAdapter): Configure the adapter in Visual Studio and regenerate so Fill / Insert / Update / Delete include French. Until that happens, Fill will keep ignoring the new column.
+Hand-written SQL in Form1.Sql.cs (download/prepare currently lists 21 columns).
+UI: French button, box, Display item, DataForm field, and photo lookup by French stem (Suomi uses Documents\French\LesMots\Visual\ + the French word). Svenska currently looks up photos from the Swedish word under Documents\languages\swedish\.
+You only need a new connection if you create a different catalog. Changing the same Svenska database is the right approach.
+

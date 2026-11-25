@@ -1,0 +1,43 @@
+IDNum		(PK, int, not null)		A
+Infinitive		(nvarchar(50), null)		B
+Swedish		(nvarchar(50), not null)	C
+sLevel		(tinyint, not null)		D
+English		(nvarchar(120), not null)	E
+IPA		(nvarchar(30), null) 		F
+Definition		(nvarchar(120), null)		G
+Antonym		(nvarchar(120), null)		H 
+WFunc		(nvarchar(1), not null)		I
+Tense		(nvarchar(1), null)		J
+AuxFunc		(nvarchar(1), null)		K
+ExFunc		(nvarchar(1), null)		L	
+SPhrase		(nvarchar(380), null)		M
+EPhrase		(nvarchar(380), null)		N
+User1		(tinyint, null)		O
+User2		(tinyint, null)		P
+User3		(tinyint, null)		Q
+User4		(tinyint, null)		R
+User5		(tinyint, null)		S
+Memo		(nvarchar(120), null)		T
+Frequency	(int, null)			V
+
+
+	[IDNum] [int] NOT NULL,
+	[Infinitive] [nvarchar](50) NULL,
+	[Swedish] [nvarchar](50) NOT NULL,
+	[English] [nvarchar](120) NOT NULL,
+	[genIndex] [tinyint] NOT NULL,
+	[IPA] [nvarchar](30) NULL,
+	[Definition] [nvarchar](120) NULL,
+	[WFunc] [nvarchar](1) NOT NULL,
+	[Tense] [nvarchar](1) NULL,
+	[AuxFunc] [nvarchar](1) NULL,
+	[sLevel] [tinyint] NULL,
+	[SPhrase] [nvarchar](300) NULL,
+	[EPhrase] [nvarchar](300) NULL,
+	[User1] [tinyint] NOT NULL,
+	[User2] [tinyint] NOT NULL,
+	[User3] [tinyint] NOT NULL,
+	[User4] [tinyint] NOT NULL,
+	[Memo] [nvarchar](120) NULL,
+	[NewMemo] [tinyint] NOT NULL,
+ 

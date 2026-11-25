@@ -1,0 +1,14 @@
+3: Help-Debug is just a switch for visibility of Menu items to be marked as debug mode and currently not visible File-Backup SQL Database, File-Refresh SQL Database, Display-Frequency, Search Options - Session Persist Search Choices,  plus memo box as in your Question 2.
+P1 - I believe Search Swedish is set up now, I will test it before that item gets go-ahead.
+24: Cleanup - Still need hidden Accept "to " for verbs for English Search.
+Out of Scope: There will be no conjugations, tense/person Help indexes, Guess Gender, English/Swedish Display
+Additional Work item: Because I woud like to use common photo sources, there will need to be a French column for the database and French word button and box for UI. This is the same as Suomi. I will make the necessary change for the SQL database - will I need to use a new database connection or can the existing connection be modified?
+
+Question 1 - I have removed radiobuttonU.
+Question 2 - Good catch - Help → Debug Mode should force-show memo boxes, not others.
+Question 3 - Backup/Refresh/Frequency hidden until you turn it on with Debug mode. Help-Debug is a visibility switch for current session - not persistant.
+Question 4 - Drop Session persist User Display choices - set User choices with the Context item "Persist Settings 1-5". Thus default User settings on startup will change to current settings made by "Persist Settings 1-5" remain until "Persist Settings 1-5" is selected in another session (or changed again in current session).
+Search Options - Session Persist Search Choices is only visible in Debug mode.
+Question 5 - Search by Category / Function will not exist except as used in Review. That is, they will not be Search context  or Search Options options.
+Question 6 - Add Audio will be include but is not an immediate requirement.
+Question 7 - Go ahead, I can make the few code changes later. 

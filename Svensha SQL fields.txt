@@ -1,0 +1,24 @@
+IDNum		(PK, int, not null)		A
+Infinitive		(nvarchar(50), null)		B
+Swedish		(nvarchar(50), not null)	C
+sLevel		(tinyint, not null)		D
+English		(nvarchar(120), not null)	E
+French		(nvarchar(80), null)
+IPA		(nvarchar(30), null) 		F
+Definition	(nvarchar(120), null)		G
+Antonym		(nvarchar(120), null)		H 
+WFunc		(nvarchar(1), not null)		I
+Tense		(nvarchar(1), null)		J
+AuxFunc		(nvarchar(1), null)		K
+ExFunc		(nvarchar(1), null)		L	
+SPhrase		(nvarchar(380), null)		M
+EPhrase		(nvarchar(380), null)		N
+User1		(tinyint, null)		O
+User2		(tinyint, null)		P
+User3		(tinyint, null)		Q
+User4		(tinyint, null)		R
+User5		(tinyint, null)		S
+User6		(tinyint, null)		S
+Memo		(nvarchar(120), null)		T
+Frequency	(int, null)			V
+

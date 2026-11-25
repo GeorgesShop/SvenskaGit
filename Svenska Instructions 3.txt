@@ -1,0 +1,13 @@
+Item 3: Display menu list is already long. It will not have a debug item. I errored in saying  "Debug Mode on the Display menu".  when I meant "Debug Mode on the Help menu".
+Help-Debug Mode checked only shows the following items: File-Backup SQL Database, File-Refresh SQL Database, Display-Frequency, Session counters, Show Statistics, Auto Reset Statistics for Reviews, Show Percentage Known in the current session. Items displayed in Debug Mode are not session persistant. Help-Debug stays visible. 
+Item 7: I have removed radioButtonUmlaut nothing to wire. Search Options are as you described.
+item 12: Correct.
+P4 - 18: Refresh SQL Data - Upload is enabled only if an upload file has been Prepared by Prepare SQL Upload and the current database had been deleted by Delete SQL Database.
+P0 - 2 addition as above in Item 3.
+
+photo-path: Suomi keys files as Documents\French\LesMots\Visual\ + French word. Svenska should use the same folder for photo names. Not sure what you mean by "only switch the stem to French" ?
+
+boxWFuncTense will display full names of WFunc and Tense (if existant)
+boxAuxFuncExFunc will display full names of AuxFunc and ExFunc (if existant) if neither, box will not be visible
+groupFrequency has been added and will take the place of Frequency for visibility of labelFrequency and boxFrequency
+buttonFrench and boxFrench have been added, DataForm also has buttonFrench and boxFrench

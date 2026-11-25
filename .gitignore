@@ -1,0 +1,53 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Bb]uild/
+[Bb]uilds/
+
+# Visual Studio temporary / user-specific files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build logs
+*.log
+*.tlog
+*.binlog
+build_warnings.txt
+
+# ReSharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.idea/
+
+# SQL Server local databases and backups
+*.sdf
+*.ldf
+*.mdf
+*.bak
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# NuGet
+*.nupkg
+packages/
+!packages/build/
+
+# Other
+*.cache
+*.tmp

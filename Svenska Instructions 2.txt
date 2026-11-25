@@ -1,0 +1,11 @@
+I would like Svenska to follow the LesMots model and implementation closely. Please make a prioritized list of the remaining steps to get there. There will be exceptions including the following:
+Svenska is for my use only, it will never be built for release. Svenska will not be localized. 
+Debug Mode on the Display menu is for internal information display: a few statistics and the function-code list - It is not a debugger - .pdb file management does not apply.  
+Help-Debug only shows or hides debug items eg: File-Backup SQL Database, File-Refresh SQL Database, Display-Frequency.
+The visibility settings for Debug display items are not persistant between sessions except Help-Debug which stays visible. 
+There will be no Master mode, just Debug mode.
+User Settings Context menu will have an additional "Persist Settings 1-5" which will set default session settings. Session settings may be changed will not be otherwise be persistant.
+There will be no Correct or Spell functionality nor Next Options settings for Correct or Spell.
+Search Swedish will follow the Suomi Search, the Umlauts are the same. Umlauts will be converted unless radioButtonU is enabled. radioButtonU and matching Search Options - Honor Umlauts will not be persistant but default to off = NOTE: this is a change from current functions. Search Options -Honor Umlauts/Ignore Umlauts are opposites and toggle each other. 
+Review Categories have been reduced, Extra is replaced by Language.
+Any changes to function codes will be made in later instructions. Questions?
