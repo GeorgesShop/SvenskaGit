@@ -10,6 +10,10 @@ namespace Svenska
     {
         /* ---------------------- Field context menus (LesMots parity) ---------------------- */
 
+        private bool _entryBoxHoldsMemo;
+        private int _memoSourceId = -1;
+        private string _memoLoadedText = "";
+
         private void WireFieldContextMenus ()
         {
             ContextMenuStrip ctxSwedish = new ContextMenuStrip();
@@ -38,14 +42,7 @@ namespace Svenska
             AddClipboardMenuItems(ctxEnglish, boxEnglishWord);
             boxEnglishWord.ContextMenuStrip = ctxEnglish;
 
-            // Combined boxes display decoded names, not codes — Copy only until function context menus land.
-            ContextMenuStrip ctxWFuncTense = new ContextMenuStrip();
-            AddClipboardMenuItems(ctxWFuncTense, boxWFuncTense);
-            boxWFuncTense.ContextMenuStrip = ctxWFuncTense;
-
-            ContextMenuStrip ctxAuxEx = new ContextMenuStrip();
-            AddClipboardMenuItems(ctxAuxEx, boxAuxFuncExFunc);
-            boxAuxFuncExFunc.ContextMenuStrip = ctxAuxEx;
+            WireFunctionEditMenus();
 
             ContextMenuStrip ctxFrench = new ContextMenuStrip();
             ToolStripMenuItem miSaveFrench = new ToolStripMenuItem("Save French Word");
@@ -84,8 +81,139 @@ namespace Svenska
             ctxMemo.Items.Add(miSaveMemo);
             ctxMemo.Items.Add(miClearMemo);
             entryBox.ContextMenuStrip = ctxMemo;
+            entryBox.Leave += entryBox_Leave;
+            boxSwedishPhrase.Leave += boxSwedishPhrase_Leave;
+            boxEnglishPhrase.Leave += boxEnglishPhrase_Leave;
 
             deleteAllMemosTSMI.Click += deleteAllMemosToolStripMenuItem_Click;
+        }
+
+        private void WireFunctionEditMenus ()
+        {
+            ContextMenuStrip onWFunc = new ContextMenuStrip();
+            AddFunctionEditItems(onWFunc);
+            AddClipboardMenuItems(onWFunc, boxWFuncTense);
+            boxWFuncTense.ContextMenuStrip = onWFunc;
+
+            ContextMenuStrip onAuxEx = new ContextMenuStrip();
+            AddFunctionEditItems(onAuxEx);
+            AddClipboardMenuItems(onAuxEx, boxAuxFuncExFunc);
+            boxAuxFuncExFunc.ContextMenuStrip = onAuxEx;
+
+            // LesMots contextShowBoxes, shared by the companion buttons.
+            ContextMenuStrip showBoxes = new ContextMenuStrip();
+            ToolStripMenuItem showUpdatable = new ToolStripMenuItem("Show Updatable Boxes");
+            showUpdatable.Name = "showUpdatableBoxesTSMI";
+            showUpdatable.Click += showUpdatableBoxesTSMI_Click;
+            showBoxes.Items.Add(showUpdatable);
+            buttonIPA.ContextMenuStrip = showBoxes;
+            buttonFunction.ContextMenuStrip = showBoxes;
+            buttonSPhrase.ContextMenuStrip = showBoxes;
+            buttonEPhrase.ContextMenuStrip = showBoxes;
+        }
+
+        private void AddFunctionEditItems (ContextMenuStrip menu)
+        {
+            menu.Items.Add(BuildFunctionSubmenu("Word function", "WFunc", false,
+                "Adverb", "B", "Noun", "U", "Verb", "V", "Adjective", "J",
+                "Conjunction", "C", "Pronoun", "O", "Preposition", "P",
+                "Negation", "N", "Numeral", "M", "Abbreviation", "T",
+                "Interjection", "Y", "Unknown", "0"));
+            menu.Items.Add(BuildFunctionSubmenu("Tense", "Tense", true,
+                "Infinitive", "I", "Present", "N", "Past Imperfect", "P",
+                "Present Perfect", "K", "Past Perfect", "T", "Future Helper", "F",
+                "Past Participle", "S", "Verb", "V"));
+            menu.Items.Add(BuildFunctionSubmenu("Aux function", "AuxFunc", true,
+                "Noun", "N", "Adjective", "J", "Verb", "V", "Animal", "A",
+                "Body", "B", "Color", "C", "Direction", "D", "Food", "é",
+                "Household", "<", "Time", "T", "Work", "á", "Weather", "W", "Travel", "t"));
+            menu.Items.Add(BuildFunctionSubmenu("Extra function", "ExFunc", true,
+                "Noun", "N", "Adjective", "J", "Verb", "V", "Animal", "A",
+                "Body", "B", "Color", "C", "Direction", "D", "Food", "é",
+                "Household", "<", "Time", "T", "Work", "á", "Weather", "W", "Travel", "t"));
+        }
+
+        private ToolStripMenuItem BuildFunctionSubmenu (string title, string column, bool allowClear, params string[] labelCodePairs)
+        {
+            ToolStripMenuItem parent = new ToolStripMenuItem(title);
+            for (int i = 0; i + 1 < labelCodePairs.Length; i += 2)
+            {
+                string label = labelCodePairs[i];
+                string code = labelCodePairs[i + 1];
+                ToolStripMenuItem item = new ToolStripMenuItem(label);
+                string saveCode = code;
+                string saveColumn = column;
+                bool clearable = allowClear;
+                item.Click += delegate { SaveFunctionCode(saveColumn, saveCode, clearable); };
+                parent.DropDownItems.Add(item);
+            }
+            if (allowClear)
+            {
+                ToolStripMenuItem clear = new ToolStripMenuItem("Clear");
+                string saveColumn = column;
+                clear.Click += delegate { SaveFunctionCode(saveColumn, "", true); };
+                parent.DropDownItems.Add(new ToolStripSeparator());
+                parent.DropDownItems.Add(clear);
+            }
+            return parent;
+        }
+
+        private void SaveFunctionCode (string columnName, string code, bool allowNull)
+        {
+            bool storeNull = allowNull && (code == null || code.Length == 0 || code == "0");
+            if (SaveCurrentRowTextColumn(columnName, storeNull ? "" : code, storeNull))
+            {
+                functionsTSMI.Checked = true;
+                ApplyFunctionNameBoxes(true);
+                refreshButtons();
+            }
+        }
+
+        private void boxSwedishPhrase_Leave (object sender, EventArgs e)
+        {
+            if (_showingDefinition)
+            {
+                if ((boxSwedishPhrase.Text ?? "") != CurrentField("Definition"))
+                    SaveSwedishDefinitionFromBox();
+            }
+            else if (_showingAntonym)
+            {
+                if ((boxSwedishPhrase.Text ?? "") != CurrentField("Antonym"))
+                    SaveAntonymFromBox();
+            }
+            else if ((boxSwedishPhrase.Text ?? "") != CurrentField("SPhrase"))
+                SaveSwedishPhraseFromBox();
+        }
+
+        private void boxEnglishPhrase_Leave (object sender, EventArgs e)
+        {
+            if ((boxEnglishPhrase.Text ?? "") != CurrentField("EPhrase"))
+                SaveEnglishPhraseFromBox();
+        }
+
+        private void entryBox_Leave (object sender, EventArgs e)
+        {
+            if (ActiveControl == buttonSearch) return;
+            PersistMemoFromEntryBox();
+        }
+
+        private void RememberMemoBaseline ()
+        {
+            DataRow row = GetCurrentSwedishDataRow();
+            _memoSourceId = row == null || row.IsNull("IDNum") ? -1 : Convert.ToInt32(row["IDNum"]);
+            _memoLoadedText = entryBox.Text ?? "";
+            _entryBoxHoldsMemo = true;
+        }
+
+        private DataRow FindSwedishRowById (int idNum)
+        {
+            foreach (DataRow row in svenskaDataSet.Swedish.Rows)
+            {
+                if (row.RowState == DataRowState.Deleted) continue;
+                if (row.IsNull("IDNum")) continue;
+                if (Convert.ToInt32(row["IDNum"]) == idNum) return row;
+            }
+            return null;
         }
 
         /// <summary>
@@ -355,22 +483,49 @@ namespace Svenska
 
         /* ---------------------- Memo (entryBox) ---------------------- */
 
+        private void PersistMemoFromEntryBox ()
+        {
+            if (!_entryBoxHoldsMemo || _memoSourceId < 0) return;
+            string edited = entryBox.Text ?? "";
+            if (edited == _memoLoadedText) return;
+            if (SaveMemoTextToRow(_memoSourceId, edited))
+                _memoLoadedText = entryBox.Text ?? "";
+        }
+
         private void SaveMemoFromEntryBox ()
         {
             if (!DataBaseExists || swedishBindingSource.Count == 0) return;
-            if (GetCurrentSwedishDataRow() == null) return;
+            DataRow row = GetCurrentSwedishDataRow();
+            if (row == null || row.IsNull("IDNum")) return;
+            if (SaveMemoTextToRow(Convert.ToInt32(row["IDNum"]), entryBox.Text ?? ""))
+                RememberMemoBaseline();
+        }
 
-            string temp = entryBox.Text ?? "";
+        private bool SaveMemoTextToRow (int idNum, string temp)
+        {
+            if (!DataBaseExists) return false;
+            DataRow row = FindSwedishRowById(idNum);
+            if (row == null) return false;
+
+            if (temp == null) temp = "";
             if (temp.Length > C.MaxMemoLength)
             {
                 temp = temp.Substring(0, C.MaxMemoLength);
+                if (GetCurrentSwedishDataRow() == row)
+                    entryBox.Text = temp;
                 MessageBox.Show(this,
                     "Memo truncated. Max Length " + C.MaxMemoLength.ToString() + " exceeded.",
                     "Svenska", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             temp = TruncateField(temp, C.MaxMemoLength);
-            if (SaveCurrentRowTextColumn("Memo", temp, true))
+            if (temp.Length == 0)
+                row["Memo"] = DBNull.Value;
+            else
+                row["Memo"] = temp;
+            if (!TryPersistSwedishChanges()) return false;
+            if (GetCurrentSwedishDataRow() == row)
                 entryBox.Text = temp;
+            return true;
         }
 
         private void ClearMemoForCurrentRow ()

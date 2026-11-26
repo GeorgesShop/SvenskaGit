@@ -20,10 +20,12 @@ namespace Svenska
         private void WireSearchMenus()
         {
             _searchOptions = SwedishSearchOptions.FromPersistedSettings();
+            // Designer default is Ignore Umlauts on. Persisted sessions keep searchIgnoreUmlauts.
+            if (!Properties.Settings.Default.sessionPersistSearchChoices)
+                _searchOptions.IgnoreUmlauts = true;
 
             if (Properties.Settings.Default.sessionPersistSearchChoices)
             {
-                showAllForSearchsTSMI.Checked = Properties.Settings.Default.showAllForSearchs;
                 SessionPersistSearchChoicesTSMI.Checked = true;
                 bool swedish = Properties.Settings.Default.swedishSearchSelected;
                 SetSearchLanguage(swedish, false);
@@ -62,6 +64,7 @@ namespace Svenska
             SessionPersistSearchChoicesTSMI.Click += SessionPersistSearchChoicesTSMI_Click;
             swedishSearchTSMI.Click += swedishSearchTSMI_Click;
             englishSearchTSMI.Click += englishSearchTSMI_Click;
+            accepttoForVerbsTSMI.CheckOnClick = true;
 
             radioButtonS.CheckedChanged += radioButtonS_CheckedChanged;
             radioButtonE.CheckedChanged += radioButtonE_CheckedChanged;
@@ -69,6 +72,7 @@ namespace Svenska
 
             FormClosing += SvenskaForm1_SearchFormClosing;
             SyncSearchOptionMenus();
+            ApplyUmlautChoicesEnabled();
             UpdateSearchEndMenuVisibility();
         }
 
@@ -113,7 +117,7 @@ namespace Svenska
         private void PersistSearchChoicesNow()
         {
             Properties.Settings.Default.sessionPersistSearchChoices = SessionPersistSearchChoicesTSMI.Checked;
-            Properties.Settings.Default.showAllForSearchs = showAllForSearchsTSMI.Checked;
+            Properties.Settings.Default.showAllForSearchs = _searchOptions != null && _searchOptions.IgnoreUmlauts;
             Properties.Settings.Default.swedishSearchSelected = radioButtonS.Checked || (!radioButtonE.Checked && !radioButtonID.Checked);
             if (SessionPersistSearchChoicesTSMI.Checked && _searchOptions != null)
                 _searchOptions.PersistIfEnabled();
@@ -125,6 +129,9 @@ namespace Svenska
         {
             if (_searchOptions == null) return;
             if (_searchOptions.MatchWholeWord) _searchOptions.FromRootOnly = true;
+            _searchOptions.UmlautChoicesEnabled = !englishSearchTSMI.Checked && !radioButtonE.Checked;
+            accentInsensitiveTSMI.Enabled = _searchOptions.UmlautChoicesEnabled;
+            showAllForSearchsTSMI.Enabled = _searchOptions.UmlautChoicesEnabled;
 
             SearchContextMenuHelper.SyncMenus(_ctxSearchButton, _searchOptions);
 
@@ -133,7 +140,10 @@ namespace Svenska
             SearchFromRootTSMI.Enabled = !_searchOptions.MatchWholeWord;
             SearchIncludeSpaceInFindsTSMI.Checked = _searchOptions.IncludeSpaces;
             SearchIncludeDashInFindsTSMI.Checked = _searchOptions.IncludeDashes;
-            accentInsensitiveTSMI.Checked = _searchOptions.IgnoreUmlauts;
+            // Honor and Ignore are a pair: exactly one is checked.
+            accentInsensitiveTSMI.Checked = !_searchOptions.IgnoreUmlauts;
+            showAllForSearchsTSMI.Checked = _searchOptions.IgnoreUmlauts;
+            _searchOptions.AcceptToPrefixForVerbs = accepttoForVerbsTSMI.Checked;
 
             if (SessionPersistSearchChoicesTSMI.Checked)
             {
@@ -175,18 +185,29 @@ namespace Svenska
 
         private void accentInsensitiveTSMI_Click(object sender, EventArgs e)
         {
-            // Checked = ignore å/ä/ö distinctions (Suomi Ignore Umlauts).
-            _searchOptions.IgnoreUmlauts = accentInsensitiveTSMI.Checked;
+            // Honor Umlauts. The pair cannot both be off or both on.
+            if (!accentInsensitiveTSMI.Enabled) return;
+            _searchOptions.IgnoreUmlauts = false;
             SyncSearchOptionMenus();
         }
 
         private void showAllForSearchsTSMI_Click(object sender, EventArgs e)
         {
-            if (SessionPersistSearchChoicesTSMI.Checked)
-            {
-                Properties.Settings.Default.showAllForSearchs = showAllForSearchsTSMI.Checked;
-                Properties.Settings.Default.Save();
-            }
+            // Ignore Umlauts. The pair cannot both be off or both on.
+            if (!showAllForSearchsTSMI.Enabled) return;
+            _searchOptions.IgnoreUmlauts = true;
+            SyncSearchOptionMenus();
+        }
+
+        /// <summary>English search does not use å/ä/ö matching, so those options are disabled.</summary>
+        private void ApplyUmlautChoicesEnabled()
+        {
+            bool enable = !englishSearchTSMI.Checked && !radioButtonE.Checked;
+            accentInsensitiveTSMI.Enabled = enable;
+            showAllForSearchsTSMI.Enabled = enable;
+            if (_searchOptions != null)
+                _searchOptions.UmlautChoicesEnabled = enable;
+            SearchContextMenuHelper.SetUmlautChoicesEnabled(_ctxSearchButton, enable);
         }
 
         private void SessionPersistSearchChoicesTSMI_Click(object sender, EventArgs e)
@@ -237,6 +258,7 @@ namespace Svenska
                 Properties.Settings.Default.swedishSearchSelected = swedish;
                 Properties.Settings.Default.Save();
             }
+            ApplyUmlautChoicesEnabled();
         }
 
         private void radioButtonS_CheckedChanged(object sender, EventArgs e)
@@ -252,6 +274,7 @@ namespace Svenska
             {
                 _syncingSearchLanguageUi = false;
             }
+            ApplyUmlautChoicesEnabled();
         }
 
         private void radioButtonE_CheckedChanged(object sender, EventArgs e)
@@ -267,6 +290,7 @@ namespace Svenska
             {
                 _syncingSearchLanguageUi = false;
             }
+            ApplyUmlautChoicesEnabled();
         }
 
         private void radioButtonID_CheckedChanged(object sender, EventArgs e)
@@ -364,7 +388,7 @@ namespace Svenska
         {
             int pos = PositionForIdNum(idNum);
             swedishBindingSource.Position = pos;
-            refreshBoxes(showAllForSearchsTSMI.Checked || DebugModeTSMI.Checked);
+            refreshBoxes(DebugModeTSMI.Checked);
             refreshButtons();
         }
 
@@ -428,6 +452,10 @@ namespace Svenska
                 return;
             }
 
+            // Save a memo edit on this row, then stop tracking so the query is not written onto the hit.
+            PersistMemoFromEntryBox();
+            _entryBoxHoldsMemo = false;
+
             buttonSearch.BackColor = Color.Orange;
             _savedBindingPosition = swedishBindingSource.Position;
             _positionSaved = true;
@@ -460,6 +488,7 @@ namespace Svenska
             else if (searchfor != "")
             {
                 searchfor = searchfor.Replace("'", "\u2019");
+                _searchOptions.AcceptToPrefixForVerbs = accepttoForVerbsTSMI.Checked;
                 if (radioButtonE.Checked || englishSearchTSMI.Checked)
                     SearchEnglish(searchfor);
                 else
@@ -472,7 +501,7 @@ namespace Svenska
             {
                 SetSearchButton();
                 refreshButtons();
-                refreshBoxes(DebugModeTSMI.Checked || showAllForSearchsTSMI.Checked);
+                refreshBoxes(DebugModeTSMI.Checked);
             }
             buttonSearch.Update();
             UpdateSearchEndMenuVisibility();

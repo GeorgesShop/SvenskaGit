@@ -64,6 +64,7 @@ namespace Svenska
             WireReviewMenus();
             WireUserMenus();
             buttonFrench.Click += buttonFrench_Click;
+            buttonKnown.Click += buttonKnown_Click;
             FormClosing += SvenskaForm1_MainFormClosing;
             SettingsTSMI.DropDownOpening += SettingsTSMI_DropDownOpening;
             ApplyDebugSessionVisibility();
@@ -72,6 +73,7 @@ namespace Svenska
 
         private void SvenskaForm1_MainFormClosing (object sender, FormClosingEventArgs e)
         {
+            PersistMemoFromEntryBox();
             SaveShutdownState();
         }
 
@@ -556,13 +558,18 @@ namespace Svenska
             // so an active/in-progress search string is not overwritten.
             if (!IsInSearchMode())
             {
+                PersistMemoFromEntryBox();
                 if (showMemosTSMI.Checked || showAll || debug)
                 {
                     entryBox.Visible = true;
                     entryBox.Text = CurrentField("Memo");
+                    RememberMemoBaseline();
                 }
                 else
+                {
+                    _entryBoxHoldsMemo = false;
                     entryBox.Text = "";
+                }
             }
 
             CheckSoundFiles();
@@ -589,7 +596,8 @@ namespace Svenska
                 buttonPrevious.Enabled = pos > 0 && !IsRandomReviewActive();
                 bindingNavigatorMovePreviousItem.Enabled = pos > 0 && !IsRandomReviewActive();
                 bindingNavigatorMoveNextItem.Enabled = pos < last || IsRandomReviewActive();
-                buttonFunction.Enabled = HasFuncCode("WFunc");
+                // Stay enabled when the function is empty so the context menu can open the box.
+                buttonFunction.Enabled = true;
                 buttonWFunc.Text = FuncCodeDisplay("WFunc");
                 string tenseCode = FuncCodeDisplay("Tense");
                 buttonTense.Text = tenseCode;
@@ -597,6 +605,7 @@ namespace Svenska
                 toolTipCodes.SetToolTip(buttonTense, SvenskaConstants.DescribeTense(tenseCode));
                 buttonAuxFunc.Text = FuncCodeDisplay("AuxFunc");
                 buttonExFunc.Text = FuncCodeDisplay("ExFunc");
+                ApplyKnownButtonColor();
 
                 RefreshOptionalFieldCompanionButtons();
 
@@ -635,6 +644,7 @@ namespace Svenska
                 button15.UseVisualStyleBackColor = false;
                 buttonDefinition.Visible = false;
                 buttonAntonym.Visible = false;
+                buttonFunction.Enabled = false;
                 buttonSPhrase.Enabled = true;
                 buttonEPhrase.Enabled = true;
                 buttonIPA.Enabled = true;
@@ -643,6 +653,7 @@ namespace Svenska
                 toolTipCodes.SetToolTip(buttonTense, "");
                 buttonAuxFunc.Text = "";
                 buttonExFunc.Text = "";
+                ApplyKnownButtonColor();
             }
         }
 
@@ -661,20 +672,26 @@ namespace Svenska
 
         /// <summary>
         /// boxWFuncTense / boxAuxFuncExFunc show decoded names, not raw codes.
-        /// Aux/Ex box is hidden when neither code is present.
+        /// An empty line stays hidden until Show Updatable Boxes or the Function button.
         /// </summary>
         private void ApplyFunctionNameBoxes (bool show)
+        {
+            ApplyFunctionNameBoxes(show, false);
+        }
+
+        /// <param name="showEmpty">Show Updatable Boxes: keep both lines visible so an empty function can be set.</param>
+        private void ApplyFunctionNameBoxes (bool show, bool showEmpty)
         {
             boxWFuncTense.Text = SvenskaConstants.JoinDisplayNames(
                 SvenskaConstants.DescribeWFunc(CurrentField("WFunc")),
                 SvenskaConstants.DescribeTense(CurrentField("Tense")));
-            boxWFuncTense.Visible = show;
+            boxWFuncTense.Visible = show && (showEmpty || boxWFuncTense.Text != "");
 
             string auxEx = SvenskaConstants.JoinDisplayNames(
                 SvenskaConstants.DescribeAuxFunc(CurrentField("AuxFunc")),
                 SvenskaConstants.DescribeExFunc(CurrentField("ExFunc")));
             boxAuxFuncExFunc.Text = auxEx;
-            boxAuxFuncExFunc.Visible = show && auxEx != "";
+            boxAuxFuncExFunc.Visible = show && (showEmpty || auxEx != "");
         }
 
         private void ApplyFrenchVisibility (bool showAll)
@@ -706,11 +723,30 @@ namespace Svenska
         {
             int last = BindingLastIndex();
             if (last < 0) return;
-            int pos = swedishBindingSource.Position + delta;
-            if (pos < 0) pos = 0;
-            if (pos > last) pos = last;
+            PersistMemoFromEntryBox();
+            int step = delta >= 0 ? 1 : -1;
+            bool skipKnown = step > 0 ? skipKnownTSMI.Checked : skipKnownOnPreviousTSMI.Checked;
+            int pos = swedishBindingSource.Position;
+            int guard = swedishBindingSource.Count + 1;
+            do
+            {
+                pos += step;
+                if (pos < 0 || pos > last)
+                {
+                    pos = step > 0 ? last : 0;
+                    break;
+                }
+                guard--;
+            }
+            while (skipKnown && pos != (step > 0 ? last : 0) && RowIsKnownAt(pos) && guard > 0);
             swedishBindingSource.Position = pos;
-            AfterBindingNavigatorMove(delta >= 0 ? 1 : -1);
+            AfterBindingNavigatorMove(step);
+        }
+
+        private bool RowIsKnownAt (int pos)
+        {
+            string mark = BindingFieldAt(pos, _reviewUserColumn);
+            return mark == "1" || mark == "3";
         }
 
         private void PageLeft ()
@@ -841,13 +877,36 @@ namespace Svenska
         }
 
         private void buttonFunction_Click (object sender, EventArgs e)
-        { /*
-          Combined function boxes boxWFuncTense shows decoded names, for example Verb, Infinitive.
-            boxAuxFuncExFunc shows Aux/Ex names, and stays hidden when both are empty.
-            Those boxes are read-only. They no longer bind to the single-character SQL columns,
-            so saving a display name cannot overwrite a code. Copy is still on the context menu.
-           */
-            ApplyFunctionNameBoxes(true);
+        {
+            // Names only. Codes are set from the box context menu (for example Aux function → Animal).
+            ApplyFunctionNameBoxes(true, true);
+        }
+
+        /// <summary>LesMots contextShowBoxes: reveal IPA, function, and phrase boxes even when empty.</summary>
+        private void showUpdatableBoxesTSMI_Click (object sender, EventArgs e)
+        {
+            if (!DataBaseExists || GetCurrentSwedishDataRow() == null) return;
+
+            textBoxIPA.Text = CurrentField("IPA");
+            textBoxIPA.Visible = true;
+            if (CurrentRowHasIpa())
+            {
+                _addingIpa = false;
+                _ipaRevealedByClick = true;
+            }
+            else
+                _addingIpa = true;
+
+            ApplyFunctionNameBoxes(true, true);
+
+            ClearDefinitionAntonymDisplay();
+            boxSwedishPhrase.Text = CurrentField("SPhrase");
+            boxSwedishPhrase.Visible = true;
+            _addingSwedishPhrase = !CurrentRowHasSwedishPhrase();
+
+            boxEnglishPhrase.Text = CurrentField("EPhrase");
+            boxEnglishPhrase.Visible = true;
+            _addingEnglishPhrase = !CurrentRowHasEnglishPhrase();
         }
 
         private void buttonFrench_Click (object sender, EventArgs e)
@@ -1060,15 +1119,18 @@ namespace Svenska
 
         private void showMemosTSMI_Click (object sender, EventArgs e)
         {
-            if (!IsInSearchMode())
+            if (IsInSearchMode()) return;
+            PersistMemoFromEntryBox();
+            if (showMemosTSMI.Checked || DebugModeTSMI.Checked)
             {
-                if (showMemosTSMI.Checked || DebugModeTSMI.Checked)
-                {
-                    entryBox.Visible = true;
-                    entryBox.Text = CurrentField("Memo");
-                }
-                else
-                    entryBox.Text = "";
+                entryBox.Visible = true;
+                entryBox.Text = CurrentField("Memo");
+                RememberMemoBaseline();
+            }
+            else
+            {
+                _entryBoxHoldsMemo = false;
+                entryBox.Text = "";
             }
         }
 
@@ -1118,6 +1180,9 @@ namespace Svenska
             refreshSQLDataTSMI.Visible = debug;
             showFrequencyTSMI.Visible = debug;
             SessionPersistSearchChoicesTSMI.Visible = debug;
+            // Accept "to " stays on when hidden. Debug only reveals the switch.
+            accepttoForVerbsTSMI.Visible = debug;
+            accepttoForVerbsTSMI.Enabled = debug;
         }
 
         private void ApplySqlMaintenanceGates ()

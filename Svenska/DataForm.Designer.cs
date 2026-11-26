@@ -782,7 +782,7 @@ namespace Svenska
             // 
             this.labelInfinitive.AutoSize = true;
             this.labelInfinitive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelInfinitive.Location = new System.Drawing.Point(27, 511);
+            this.labelInfinitive.Location = new System.Drawing.Point(27, 540);
             this.labelInfinitive.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelInfinitive.Name = "labelInfinitive";
             this.labelInfinitive.Size = new System.Drawing.Size(59, 17);
@@ -792,7 +792,7 @@ namespace Svenska
             // boxInfinitive
             // 
             this.boxInfinitive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxInfinitive.Location = new System.Drawing.Point(86, 509);
+            this.boxInfinitive.Location = new System.Drawing.Point(86, 538);
             this.boxInfinitive.Margin = new System.Windows.Forms.Padding(2);
             this.boxInfinitive.Name = "boxInfinitive";
             this.boxInfinitive.Size = new System.Drawing.Size(386, 23);
@@ -822,7 +822,7 @@ namespace Svenska
             // 
             this.labelEPhrase.AutoSize = true;
             this.labelEPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelEPhrase.Location = new System.Drawing.Point(25, 445);
+            this.labelEPhrase.Location = new System.Drawing.Point(25, 455);
             this.labelEPhrase.Name = "labelEPhrase";
             this.labelEPhrase.Size = new System.Drawing.Size(52, 32);
             this.labelEPhrase.TabIndex = 280;
@@ -831,10 +831,12 @@ namespace Svenska
             // boxEnglishPhrase
             // 
             this.boxEnglishPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxEnglishPhrase.Location = new System.Drawing.Point(86, 426);
+            this.boxEnglishPhrase.Location = new System.Drawing.Point(86, 430);
             this.boxEnglishPhrase.Multiline = true;
             this.boxEnglishPhrase.Name = "boxEnglishPhrase";
-            this.boxEnglishPhrase.Size = new System.Drawing.Size(494, 74);
+            this.boxEnglishPhrase.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.boxEnglishPhrase.Size = new System.Drawing.Size(494, 100);
+            this.boxEnglishPhrase.WordWrap = true;
             this.boxEnglishPhrase.TabIndex = 288;
             this.boxEnglishPhrase.TabStop = false;
             // 
@@ -854,7 +856,9 @@ namespace Svenska
             this.boxSwedishPhrase.Location = new System.Drawing.Point(86, 311);
             this.boxSwedishPhrase.Multiline = true;
             this.boxSwedishPhrase.Name = "boxSwedishPhrase";
-            this.boxSwedishPhrase.Size = new System.Drawing.Size(494, 82);
+            this.boxSwedishPhrase.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.boxSwedishPhrase.Size = new System.Drawing.Size(494, 110);
+            this.boxSwedishPhrase.WordWrap = true;
             this.boxSwedishPhrase.TabIndex = 287;
             this.boxSwedishPhrase.TabStop = false;
             // 
@@ -899,7 +903,7 @@ namespace Svenska
             // 
             this.groupBoxFrequency.Controls.Add(this.labelFrequency);
             this.groupBoxFrequency.Controls.Add(this.boxFrequency);
-            this.groupBoxFrequency.Location = new System.Drawing.Point(501, 506);
+            this.groupBoxFrequency.Location = new System.Drawing.Point(501, 538);
             this.groupBoxFrequency.Name = "groupBoxFrequency";
             this.groupBoxFrequency.Size = new System.Drawing.Size(130, 35);
             this.groupBoxFrequency.TabIndex = 315;
@@ -909,7 +913,7 @@ namespace Svenska
             // textFrench
             // 
             this.textFrench.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textFrench.Location = new System.Drawing.Point(86, 548);
+            this.textFrench.Location = new System.Drawing.Point(86, 572);
             this.textFrench.Name = "textFrench";
             this.textFrench.Size = new System.Drawing.Size(386, 22);
             this.textFrench.TabIndex = 317;
@@ -918,7 +922,7 @@ namespace Svenska
             // 
             this.labelFrench.AutoSize = true;
             this.labelFrench.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelFrench.Location = new System.Drawing.Point(27, 553);
+            this.labelFrench.Location = new System.Drawing.Point(27, 577);
             this.labelFrench.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelFrench.Name = "labelFrench";
             this.labelFrench.Size = new System.Drawing.Size(52, 17);
@@ -930,7 +934,7 @@ namespace Svenska
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(913, 585);
+            this.ClientSize = new System.Drawing.Size(913, 620);
             this.Controls.Add(this.labelFrench);
             this.Controls.Add(this.textFrench);
             this.Controls.Add(this.groupBoxFrequency);

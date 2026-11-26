@@ -13,6 +13,10 @@ namespace Svenska
         public bool IncludeSpaces;
         public bool IncludeDashes;
         public bool IgnoreUmlauts;
+        /// <summary>English from-root search also tries a leading "to " (LesMots). Not persisted.</summary>
+        public bool AcceptToPrefixForVerbs;
+        /// <summary>Search Options umlaut items apply only to Swedish search. Not persisted.</summary>
+        public bool UmlautChoicesEnabled = true;
 
         public static SwedishSearchOptions FromPersistedSettings()
         {
@@ -155,6 +159,28 @@ namespace Svenska
         }
 
         public static bool EnglishFieldMatches(string englishWord, string searchKey, SwedishSearchOptions options)
+        {
+            if (EnglishFieldMatchesCore(englishWord, searchKey, options))
+                return true;
+
+            // LesMots: from-root English search also matches a leading "to " so "pull" finds "to pull".
+            if (options == null || !options.AcceptToPrefixForVerbs || !options.FromRootOnly)
+                return false;
+            string compareKey = NormalizeSearchText(searchKey);
+            if (compareKey.Length == 0 || NeedleAlreadyHasToPrefix(compareKey))
+                return false;
+            string trimmed = (searchKey ?? "").Trim();
+            if (trimmed.Length == 0) return false;
+            return EnglishFieldMatchesCore(englishWord, "to " + trimmed, options);
+        }
+
+        private static bool NeedleAlreadyHasToPrefix(string compareKey)
+        {
+            return compareKey.Equals("to", StringComparison.OrdinalIgnoreCase)
+                || compareKey.StartsWith("to ", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool EnglishFieldMatchesCore(string englishWord, string searchKey, SwedishSearchOptions options)
         {
             string englishNorm = NormalizeSearchText(englishWord);
             searchKey = NormalizeSearchText(searchKey);

@@ -38,8 +38,121 @@ namespace Svenska
             reviewLevelRangeTSMI.Click += reviewLevelRangeTSMI_Click;
             userStudyItemsTSMI.Click += userStudyItemsTSMI_Click;
             randomReviewOrderTSMI.Click += randomReviewOrderTSMI_Click;
+            WireNextOptionMenus();
             UpdateReviewRangeMenuText();
             UpdateRandomReviewOrderAvailability();
+        }
+
+        private void WireNextOptionMenus ()
+        {
+            skipKnownTSMI.Click += skipKnownTSMI_Click;
+            skipKnownOnPreviousTSMI.Click += skipKnownOnPreviousTSMI_Click;
+            currentPositionTSMI.Click += currentPositionTSMI_Click;
+            nextOnKnownTSMI.Click += nextOnKnownTSMI_Click;
+            showKnownPercentTSMI.Click += showKnownPercentTSMI_Click;
+            showStatisticsTSMI.Click += showStatisticsTSMI_Click;
+            autoReviewResetTSMI.Click += autoReviewResetTSMI_Click;
+        }
+
+        private void ToggleNextOption (ToolStripMenuItem item)
+        {
+            item.Checked = !item.Checked;
+        }
+
+        private void skipKnownTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(skipKnownTSMI);
+            if (userStudyItemsTSMI.Checked && DataBaseExists)
+                ApplyReviewBindingFilter(BuildUserStudyFilter(), true);
+        }
+
+        private void skipKnownOnPreviousTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(skipKnownOnPreviousTSMI);
+        }
+
+        private void currentPositionTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(currentPositionTSMI);
+        }
+
+        private void nextOnKnownTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(nextOnKnownTSMI);
+        }
+
+        private void showKnownPercentTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(showKnownPercentTSMI);
+            ApplyKnownButtonColor();
+        }
+
+        private void showStatisticsTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(showStatisticsTSMI);
+        }
+
+        private void autoReviewResetTSMI_Click (object sender, EventArgs e)
+        {
+            ToggleNextOption(autoReviewResetTSMI);
+        }
+
+        private int CurrentUserMark ()
+        {
+            int mark;
+            if (!int.TryParse(CurrentField(_reviewUserColumn), out mark)) return 0;
+            return mark;
+        }
+
+        private void ApplyKnownButtonColor ()
+        {
+            int mark = DataBaseExists ? CurrentUserMark() : 0;
+            bool known = mark == 1 || mark == 3;
+            buttonKnown.UseVisualStyleBackColor = false;
+            buttonKnown.BackColor = known ? Color.LawnGreen : Color.AliceBlue;
+            buttonKnown.Text = "Known";
+            if (!showKnownPercentTSMI.Checked)
+            {
+                toolTipCodes.SetToolTip(buttonKnown, "");
+                return;
+            }
+            int knownCount = 0;
+            int total = 0;
+            string col = _reviewUserColumn;
+            if (svenskaDataSet.Swedish.Columns.Contains(col))
+            {
+                foreach (DataRow row in svenskaDataSet.Swedish.Rows)
+                {
+                    if (row.RowState == DataRowState.Deleted) continue;
+                    total++;
+                    string value = FieldText(row[col]);
+                    if (value == "1" || value == "3") knownCount++;
+                }
+            }
+            int percent = total == 0 ? 0 : (knownCount * 100) / total;
+            toolTipCodes.SetToolTip(buttonKnown, knownCount.ToString() + " known (" + percent.ToString() + "%)");
+        }
+
+        private void buttonKnown_Click (object sender, EventArgs e)
+        {
+            if (!DataBaseExists || GetCurrentSwedishDataRow() == null) return;
+            int mark = CurrentUserMark();
+            int next;
+            switch (mark)
+            {
+                case 1: next = 0; break;
+                case 2: next = 3; break;
+                case 3: next = 2; break;
+                default: next = 1; break;
+            }
+            DataRow row = GetCurrentSwedishDataRow();
+            if (row == null) return;
+            row[_reviewUserColumn] = (byte)next;
+            if (!TryPersistSwedishChanges()) return;
+            ApplyKnownButtonColor();
+            bool nowKnown = next == 1 || next == 3;
+            if (nowKnown && nextOnKnownTSMI.Checked && !IsInSearchMode())
+                buttonNext.PerformClick();
         }
 
         /// <summary>

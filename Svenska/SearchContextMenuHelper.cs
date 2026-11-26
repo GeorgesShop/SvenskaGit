@@ -122,6 +122,12 @@ namespace Svenska
             SetChecked(menu, IncludeSpacesName, options.IncludeSpaces);
             SetChecked(menu, IncludeDashesName, options.IncludeDashes);
             SetChecked(menu, IgnoreUmlautsName, options.IgnoreUmlauts);
+            SetEnabled(menu, IgnoreUmlautsName, options.UmlautChoicesEnabled);
+        }
+
+        public static void SetUmlautChoicesEnabled(ContextMenuStrip menu, bool enabled)
+        {
+            SetEnabled(menu, IgnoreUmlautsName, enabled);
         }
 
         private static void SetChecked(ContextMenuStrip menu, string name, bool value)
