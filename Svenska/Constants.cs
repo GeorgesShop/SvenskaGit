@@ -246,9 +246,195 @@ namespace Svenska
 
         public static string FrenchLesMotsRoot ()
         {
+            return LesMotsUserRoot();
+        }
+
+        /// <summary>
+        /// Same root LesMots uses: LocalAppData\LesMots\UserRoot.txt, otherwise Documents\French\Les Mots\.
+        /// </summary>
+        public static string LesMotsUserRoot ()
+        {
+            try
+            {
+                string path = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "LesMots",
+                    "UserRoot.txt");
+                if (File.Exists(path))
+                {
+                    string text = File.ReadAllText(path).Trim();
+                    if (text.Length > 0)
+                        return NormalizeRoot(text);
+                }
+            }
+            catch { }
+            return NormalizeRoot(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                @"French\Les Mots\"));
+        }
+
+        static string PhotoSourcesConfigFile ()
+        {
             return Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                @"Documents\French\LesMots\");
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Svenska",
+                "PhotoSources.txt");
+        }
+
+        static string _photosSource;
+        static string _myPhotosSource;
+        static bool _photoSourcesLoaded;
+
+        public static void EnsurePhotoSourcesLoaded ()
+        {
+            if (_photoSourcesLoaded) return;
+            _photoSourcesLoaded = true;
+            string photos;
+            string mine;
+            bool fromFile = TryReadPhotoSources(out photos, out mine);
+            string readPhotos = photos;
+            string readMine = mine;
+            string lesPhotos = Path.Combine(LesMotsUserRoot(), PhotosFolder);
+            string lesMine = Path.Combine(LesMotsUserRoot(), MyPhotosFolder);
+            if (!fromFile)
+            {
+                photos = lesPhotos;
+                mine = lesMine;
+            }
+            // The generated LesMots\Photos folders are empty on this install.
+            // Suomi names pictures Documents\...\LesMots\Visual\{French}.jpg.
+            // Use the first of those folders that actually contains pictures.
+            if (SameDirectory(photos, lesPhotos) && !DirectoryHasPhotoFile(photos))
+            {
+                string discovered = DiscoverPhotosDirectory();
+                if (discovered != null) photos = discovered;
+            }
+            if (SameDirectory(mine, lesMine) && !DirectoryHasPhotoFile(mine))
+            {
+                string discovered = DiscoverMyPhotosDirectory();
+                if (discovered != null) mine = discovered;
+            }
+            _photosSource = photos;
+            _myPhotosSource = mine;
+            if (!fromFile || !SameDirectory(photos, readPhotos) || !SameDirectory(mine, readMine))
+                SavePhotoSourcesFile();
+        }
+
+        static void SavePhotoSourcesFile ()
+        {
+            try
+            {
+                string file = PhotoSourcesConfigFile();
+                Directory.CreateDirectory(Path.GetDirectoryName(file));
+                File.WriteAllText(file, _photosSource + "\r\n" + _myPhotosSource + "\r\n");
+            }
+            catch { }
+        }
+
+        static bool SameDirectory (string a, string b)
+        {
+            if (a == null || b == null) return false;
+            string na = a.Trim().TrimEnd('\\', '/');
+            string nb = b.Trim().TrimEnd('\\', '/');
+            return string.Equals(na, nb, StringComparison.OrdinalIgnoreCase);
+        }
+
+        static bool DirectoryHasPhotoFile (string directory)
+        {
+            if (string.IsNullOrEmpty(directory) || !Directory.Exists(directory)) return false;
+            try
+            {
+                foreach (string ext in PhotoExtensions)
+                {
+                    foreach (string file in Directory.EnumerateFiles(directory, "*" + ext))
+                    {
+                        if (file != null) return true;
+                    }
+                }
+            }
+            catch { }
+            return false;
+        }
+
+        static string DiscoverPhotosDirectory ()
+        {
+            string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string[] candidates = new string[] {
+                Path.Combine(LesMotsUserRoot(), "Visual"),
+                Path.Combine(documents, @"French\LesMots\Visual"),
+                Path.Combine(documents, @"Languages\French\LesMots\Visual"),
+                Path.Combine(documents, @"Languages\French\Old LesMots\Visual with Family")
+            };
+            return FirstDirectoryWithPhotos(candidates);
+        }
+
+        static string DiscoverMyPhotosDirectory ()
+        {
+            string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string[] candidates = new string[] {
+                Path.Combine(LesMotsUserRoot(), MyPhotosFolder),
+                Path.Combine(documents, @"Languages\French\Old LesMots\My Photos 128")
+            };
+            return FirstDirectoryWithPhotos(candidates);
+        }
+
+        static string FirstDirectoryWithPhotos (string[] candidates)
+        {
+            if (candidates == null) return null;
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                if (DirectoryHasPhotoFile(candidates[i]))
+                    return candidates[i];
+            }
+            return null;
+        }
+
+        static bool TryReadPhotoSources (out string photos, out string mine)
+        {
+            photos = "";
+            mine = "";
+            try
+            {
+                string path = PhotoSourcesConfigFile();
+                if (!File.Exists(path)) return false;
+                string[] lines = File.ReadAllLines(path);
+                if (lines.Length < 2) return false;
+                photos = (lines[0] ?? "").Trim();
+                mine = (lines[1] ?? "").Trim();
+                return photos.Length > 0 && mine.Length > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static string PhotosSourceDirectory
+        {
+            get
+            {
+                EnsurePhotoSourcesLoaded();
+                return _photosSource;
+            }
+        }
+
+        public static string MyPhotosSourceDirectory
+        {
+            get
+            {
+                EnsurePhotoSourcesLoaded();
+                return _myPhotosSource;
+            }
+        }
+
+        public static void SetPhotoSources (string photosDir, string myPhotosDir)
+        {
+            _photosSource = (photosDir ?? "").Trim();
+            _myPhotosSource = (myPhotosDir ?? "").Trim();
+            _photoSourcesLoaded = true;
+            string file = PhotoSourcesConfigFile();
+            Directory.CreateDirectory(Path.GetDirectoryName(file));
+            File.WriteAllText(file, _photosSource + "\r\n" + _myPhotosSource + "\r\n");
         }
 
         public static string FrenchLesMotsVisualDirectory ()
@@ -325,17 +511,18 @@ namespace Svenska
         }
 
         /// <summary>
-        /// Plus Picture / Picture Only. Photos are named with the French word:
-        /// Swedish My Photos / Photos first, then LesMots Visual / Photos.
-        /// Independent of Display → French Photo Source.
+        /// Pictures come only from the Photo Sources folders (My Photos, then Photos).
+        /// The file stem is the French word. rootDir is unused.
         /// </summary>
         public static string ResolveDisplayPhotoPath (string rootDir, string frenchWord)
         {
-            string localPath = ResolvePhotoPath(rootDir, frenchWord);
-            if (File.Exists(localPath)) return localPath;
-            string sharedPath = ResolveFrenchVisualPhotoPath(frenchWord);
-            if (File.Exists(sharedPath)) return sharedPath;
-            return localPath;
+            string stem = PhotoStemFromWord(frenchWord);
+            EnsurePhotoSourcesLoaded();
+            string found = FindPhotoInDirectory(_myPhotosSource, stem);
+            if (found != null) return found;
+            found = FindPhotoInDirectory(_photosSource, stem);
+            if (found != null) return found;
+            return Path.Combine(_photosSource ?? "", stem + ".jpg");
         }
 
         public static bool PhotoExists (string rootDir, string frenchWord)

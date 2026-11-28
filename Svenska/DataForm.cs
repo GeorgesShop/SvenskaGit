@@ -26,6 +26,7 @@ namespace Svenska
         public DataForm (SvenskaDataSet sharedSwedishDataset, int initialBindingPosition)
         {
             InitializeComponent();
+            AutoSize = false;
             _sharedSwedishDataset = sharedSwedishDataset;
             _initialBindingPosition = initialBindingPosition;
         }
@@ -69,6 +70,7 @@ namespace Svenska
 
         private void DataForm_Load (object sender, EventArgs e)
         {
+            FormLayout.FitClientToControls(this);
             if (_sharedSwedishDataset != null)
             {
                 swedishBindingSource.DataSource = _sharedSwedishDataset;

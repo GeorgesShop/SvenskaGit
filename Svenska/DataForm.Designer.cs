@@ -126,7 +126,8 @@ namespace Svenska
             this.helpTSMI});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(89, 24);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(9, 3, 0, 3);
+            this.menuStrip1.Size = new System.Drawing.Size(122, 35);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -135,13 +136,13 @@ namespace Svenska
             this.fileTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.exitTSMI});
             this.fileTSMI.Name = "fileTSMI";
-            this.fileTSMI.Size = new System.Drawing.Size(37, 20);
+            this.fileTSMI.Size = new System.Drawing.Size(50, 29);
             this.fileTSMI.Text = "&File";
             // 
             // exitTSMI
             // 
             this.exitTSMI.Name = "exitTSMI";
-            this.exitTSMI.Size = new System.Drawing.Size(93, 22);
+            this.exitTSMI.Size = new System.Drawing.Size(111, 30);
             this.exitTSMI.Text = "E&xit";
             this.exitTSMI.Click += new System.EventHandler(this.exitTSMI_Click);
             // 
@@ -150,13 +151,13 @@ namespace Svenska
             this.helpTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.aboutTSMI});
             this.helpTSMI.Name = "helpTSMI";
-            this.helpTSMI.Size = new System.Drawing.Size(44, 20);
+            this.helpTSMI.Size = new System.Drawing.Size(61, 29);
             this.helpTSMI.Text = "&Help";
             // 
             // aboutTSMI
             // 
             this.aboutTSMI.Name = "aboutTSMI";
-            this.aboutTSMI.Size = new System.Drawing.Size(116, 22);
+            this.aboutTSMI.Size = new System.Drawing.Size(146, 30);
             this.aboutTSMI.Text = "&About...";
             // 
             // svenskaDataSet
@@ -197,21 +198,22 @@ namespace Svenska
             this.bindingNavigatorMoveLastItem,
             this.bindingNavigatorSeparator2,
             this.swedishBindingNavigatorSaveItem});
-            this.swedishBindingNavigator.Location = new System.Drawing.Point(333, 9);
+            this.swedishBindingNavigator.Location = new System.Drawing.Point(500, 14);
             this.swedishBindingNavigator.MoveFirstItem = this.bindingNavigatorMoveFirstItem;
             this.swedishBindingNavigator.MoveLastItem = this.bindingNavigatorMoveLastItem;
             this.swedishBindingNavigator.MoveNextItem = this.bindingNavigatorMoveNextItem;
             this.swedishBindingNavigator.MovePreviousItem = this.bindingNavigatorMovePreviousItem;
             this.swedishBindingNavigator.Name = "swedishBindingNavigator";
+            this.swedishBindingNavigator.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.swedishBindingNavigator.PositionItem = this.bindingNavigatorPositionItem;
-            this.swedishBindingNavigator.Size = new System.Drawing.Size(232, 25);
+            this.swedishBindingNavigator.Size = new System.Drawing.Size(275, 31);
             this.swedishBindingNavigator.TabIndex = 1;
             this.swedishBindingNavigator.Text = "bindingNavigator1";
             // 
             // bindingNavigatorCountItem
             // 
             this.bindingNavigatorCountItem.Name = "bindingNavigatorCountItem";
-            this.bindingNavigatorCountItem.Size = new System.Drawing.Size(35, 22);
+            this.bindingNavigatorCountItem.Size = new System.Drawing.Size(54, 28);
             this.bindingNavigatorCountItem.Text = "of {0}";
             this.bindingNavigatorCountItem.ToolTipText = "Total number of items";
             // 
@@ -221,7 +223,7 @@ namespace Svenska
             this.bindingNavigatorMoveFirstItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMoveFirstItem.Image")));
             this.bindingNavigatorMoveFirstItem.Name = "bindingNavigatorMoveFirstItem";
             this.bindingNavigatorMoveFirstItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorMoveFirstItem.Size = new System.Drawing.Size(23, 22);
+            this.bindingNavigatorMoveFirstItem.Size = new System.Drawing.Size(23, 28);
             this.bindingNavigatorMoveFirstItem.Text = "Move first";
             // 
             // bindingNavigatorMovePreviousItem
@@ -230,27 +232,27 @@ namespace Svenska
             this.bindingNavigatorMovePreviousItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMovePreviousItem.Image")));
             this.bindingNavigatorMovePreviousItem.Name = "bindingNavigatorMovePreviousItem";
             this.bindingNavigatorMovePreviousItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorMovePreviousItem.Size = new System.Drawing.Size(23, 22);
+            this.bindingNavigatorMovePreviousItem.Size = new System.Drawing.Size(23, 28);
             this.bindingNavigatorMovePreviousItem.Text = "Move previous";
             // 
             // bindingNavigatorSeparator
             // 
             this.bindingNavigatorSeparator.Name = "bindingNavigatorSeparator";
-            this.bindingNavigatorSeparator.Size = new System.Drawing.Size(6, 25);
+            this.bindingNavigatorSeparator.Size = new System.Drawing.Size(6, 31);
             // 
             // bindingNavigatorPositionItem
             // 
             this.bindingNavigatorPositionItem.AccessibleName = "Position";
             this.bindingNavigatorPositionItem.AutoSize = false;
             this.bindingNavigatorPositionItem.Name = "bindingNavigatorPositionItem";
-            this.bindingNavigatorPositionItem.Size = new System.Drawing.Size(50, 23);
+            this.bindingNavigatorPositionItem.Size = new System.Drawing.Size(73, 31);
             this.bindingNavigatorPositionItem.Text = "0";
             this.bindingNavigatorPositionItem.ToolTipText = "Current position";
             // 
             // bindingNavigatorSeparator1
             // 
             this.bindingNavigatorSeparator1.Name = "bindingNavigatorSeparator1";
-            this.bindingNavigatorSeparator1.Size = new System.Drawing.Size(6, 25);
+            this.bindingNavigatorSeparator1.Size = new System.Drawing.Size(6, 31);
             // 
             // bindingNavigatorMoveNextItem
             // 
@@ -258,7 +260,7 @@ namespace Svenska
             this.bindingNavigatorMoveNextItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMoveNextItem.Image")));
             this.bindingNavigatorMoveNextItem.Name = "bindingNavigatorMoveNextItem";
             this.bindingNavigatorMoveNextItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorMoveNextItem.Size = new System.Drawing.Size(23, 22);
+            this.bindingNavigatorMoveNextItem.Size = new System.Drawing.Size(23, 28);
             this.bindingNavigatorMoveNextItem.Text = "Move next";
             // 
             // bindingNavigatorMoveLastItem
@@ -267,20 +269,20 @@ namespace Svenska
             this.bindingNavigatorMoveLastItem.Image = ((System.Drawing.Image)(resources.GetObject("bindingNavigatorMoveLastItem.Image")));
             this.bindingNavigatorMoveLastItem.Name = "bindingNavigatorMoveLastItem";
             this.bindingNavigatorMoveLastItem.RightToLeftAutoMirrorImage = true;
-            this.bindingNavigatorMoveLastItem.Size = new System.Drawing.Size(23, 22);
+            this.bindingNavigatorMoveLastItem.Size = new System.Drawing.Size(23, 28);
             this.bindingNavigatorMoveLastItem.Text = "Move last";
             // 
             // bindingNavigatorSeparator2
             // 
             this.bindingNavigatorSeparator2.Name = "bindingNavigatorSeparator2";
-            this.bindingNavigatorSeparator2.Size = new System.Drawing.Size(6, 25);
+            this.bindingNavigatorSeparator2.Size = new System.Drawing.Size(6, 31);
             // 
             // swedishBindingNavigatorSaveItem
             // 
             this.swedishBindingNavigatorSaveItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.swedishBindingNavigatorSaveItem.Image = ((System.Drawing.Image)(resources.GetObject("swedishBindingNavigatorSaveItem.Image")));
             this.swedishBindingNavigatorSaveItem.Name = "swedishBindingNavigatorSaveItem";
-            this.swedishBindingNavigatorSaveItem.Size = new System.Drawing.Size(23, 22);
+            this.swedishBindingNavigatorSaveItem.Size = new System.Drawing.Size(23, 28);
             this.swedishBindingNavigatorSaveItem.Text = "Save Data";
             this.swedishBindingNavigatorSaveItem.Click += new System.EventHandler(this.swedishBindingNavigatorSaveItem_Click);
             // 
@@ -305,10 +307,11 @@ namespace Svenska
             this.dataGridViewTextBoxColumn14,
             this.dataGridViewTextBoxColumn15});
             this.swedishDataGridView.DataSource = this.swedishBindingSource;
-            this.swedishDataGridView.Location = new System.Drawing.Point(0, 47);
+            this.swedishDataGridView.Location = new System.Drawing.Point(0, 72);
+            this.swedishDataGridView.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.swedishDataGridView.Name = "swedishDataGridView";
             this.swedishDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.swedishDataGridView.Size = new System.Drawing.Size(911, 213);
+            this.swedishDataGridView.Size = new System.Drawing.Size(1366, 328);
             this.swedishDataGridView.TabIndex = 2;
             // 
             // dataGridViewTextBoxColumn1
@@ -418,7 +421,8 @@ namespace Svenska
             // LevelSelectBox
             // 
             this.LevelSelectBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LevelSelectBox.Location = new System.Drawing.Point(586, 279);
+            this.LevelSelectBox.Location = new System.Drawing.Point(879, 429);
+            this.LevelSelectBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.LevelSelectBox.Maximum = new decimal(new int[] {
             7,
             0,
@@ -430,7 +434,7 @@ namespace Svenska
             0,
             0});
             this.LevelSelectBox.Name = "LevelSelectBox";
-            this.LevelSelectBox.Size = new System.Drawing.Size(34, 24);
+            this.LevelSelectBox.Size = new System.Drawing.Size(51, 33);
             this.LevelSelectBox.TabIndex = 299;
             this.LevelSelectBox.TabStop = false;
             this.LevelSelectBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -444,9 +448,10 @@ namespace Svenska
             // 
             this.buttonClearData.BackColor = System.Drawing.Color.PaleGreen;
             this.buttonClearData.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonClearData.Location = new System.Drawing.Point(5, 18);
+            this.buttonClearData.Location = new System.Drawing.Point(8, 28);
+            this.buttonClearData.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonClearData.Name = "buttonClearData";
-            this.buttonClearData.Size = new System.Drawing.Size(75, 23);
+            this.buttonClearData.Size = new System.Drawing.Size(112, 35);
             this.buttonClearData.TabIndex = 298;
             this.buttonClearData.TabStop = false;
             this.buttonClearData.Text = "Clear";
@@ -457,9 +462,10 @@ namespace Svenska
             // 
             this.buttonTest.BackColor = System.Drawing.Color.PaleGreen;
             this.buttonTest.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonTest.Location = new System.Drawing.Point(85, 18);
+            this.buttonTest.Location = new System.Drawing.Point(128, 28);
+            this.buttonTest.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonTest.Name = "buttonTest";
-            this.buttonTest.Size = new System.Drawing.Size(75, 23);
+            this.buttonTest.Size = new System.Drawing.Size(112, 35);
             this.buttonTest.TabIndex = 297;
             this.buttonTest.TabStop = false;
             this.buttonTest.Text = "Test Data";
@@ -470,9 +476,10 @@ namespace Svenska
             // 
             this.labelIDNum.AutoSize = true;
             this.labelIDNum.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelIDNum.Location = new System.Drawing.Point(766, 283);
+            this.labelIDNum.Location = new System.Drawing.Point(1149, 435);
+            this.labelIDNum.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelIDNum.Name = "labelIDNum";
-            this.labelIDNum.Size = new System.Drawing.Size(52, 16);
+            this.labelIDNum.Size = new System.Drawing.Size(78, 25);
             this.labelIDNum.TabIndex = 296;
             this.labelIDNum.Text = "IDNum:";
             // 
@@ -481,9 +488,10 @@ namespace Svenska
             this.boxIDNum.BackColor = System.Drawing.SystemColors.ControlLight;
             this.boxIDNum.Enabled = false;
             this.boxIDNum.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxIDNum.Location = new System.Drawing.Point(819, 279);
+            this.boxIDNum.Location = new System.Drawing.Point(1228, 429);
+            this.boxIDNum.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxIDNum.Name = "boxIDNum";
-            this.boxIDNum.Size = new System.Drawing.Size(74, 24);
+            this.boxIDNum.Size = new System.Drawing.Size(109, 33);
             this.boxIDNum.TabIndex = 295;
             this.boxIDNum.TabStop = false;
             this.boxIDNum.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -491,9 +499,10 @@ namespace Svenska
             // boxAuxFunc
             // 
             this.boxAuxFunc.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxAuxFunc.Location = new System.Drawing.Point(235, 94);
+            this.boxAuxFunc.Location = new System.Drawing.Point(352, 145);
+            this.boxAuxFunc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxAuxFunc.Name = "boxAuxFunc";
-            this.boxAuxFunc.Size = new System.Drawing.Size(25, 24);
+            this.boxAuxFunc.Size = new System.Drawing.Size(36, 33);
             this.boxAuxFunc.TabIndex = 292;
             this.boxAuxFunc.TabStop = false;
             this.boxAuxFunc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -501,9 +510,10 @@ namespace Svenska
             // boxExFunc
             // 
             this.boxExFunc.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxExFunc.Location = new System.Drawing.Point(235, 127);
+            this.boxExFunc.Location = new System.Drawing.Point(352, 195);
+            this.boxExFunc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxExFunc.Name = "boxExFunc";
-            this.boxExFunc.Size = new System.Drawing.Size(25, 24);
+            this.boxExFunc.Size = new System.Drawing.Size(36, 33);
             this.boxExFunc.TabIndex = 315;
             this.boxExFunc.TabStop = false;
             this.boxExFunc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -511,9 +521,10 @@ namespace Svenska
             // boxTense
             // 
             this.boxTense.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxTense.Location = new System.Drawing.Point(235, 53);
+            this.boxTense.Location = new System.Drawing.Point(352, 82);
+            this.boxTense.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxTense.Name = "boxTense";
-            this.boxTense.Size = new System.Drawing.Size(25, 24);
+            this.boxTense.Size = new System.Drawing.Size(36, 33);
             this.boxTense.TabIndex = 291;
             this.boxTense.TabStop = false;
             this.boxTense.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -521,9 +532,10 @@ namespace Svenska
             // boxWFunc
             // 
             this.boxWFunc.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxWFunc.Location = new System.Drawing.Point(235, 18);
+            this.boxWFunc.Location = new System.Drawing.Point(352, 28);
+            this.boxWFunc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxWFunc.Name = "boxWFunc";
-            this.boxWFunc.Size = new System.Drawing.Size(25, 24);
+            this.boxWFunc.Size = new System.Drawing.Size(36, 33);
             this.boxWFunc.TabIndex = 290;
             this.boxWFunc.TabStop = false;
             this.boxWFunc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -531,44 +543,49 @@ namespace Svenska
             // boxEnglishDefinitionCount
             // 
             this.boxEnglishDefinitionCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxEnglishDefinitionCount.Location = new System.Drawing.Point(546, 399);
+            this.boxEnglishDefinitionCount.Location = new System.Drawing.Point(819, 614);
+            this.boxEnglishDefinitionCount.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxEnglishDefinitionCount.Name = "boxEnglishDefinitionCount";
-            this.boxEnglishDefinitionCount.Size = new System.Drawing.Size(33, 24);
+            this.boxEnglishDefinitionCount.Size = new System.Drawing.Size(48, 33);
             this.boxEnglishDefinitionCount.TabIndex = 289;
             this.boxEnglishDefinitionCount.TabStop = false;
             // 
             // boxEnglishWord
             // 
             this.boxEnglishWord.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxEnglishWord.Location = new System.Drawing.Point(86, 398);
+            this.boxEnglishWord.Location = new System.Drawing.Point(129, 612);
+            this.boxEnglishWord.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxEnglishWord.Name = "boxEnglishWord";
-            this.boxEnglishWord.Size = new System.Drawing.Size(454, 24);
+            this.boxEnglishWord.Size = new System.Drawing.Size(679, 33);
             this.boxEnglishWord.TabIndex = 268;
             // 
             // boxIPA
             // 
             this.boxIPA.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxIPA.Location = new System.Drawing.Point(677, 279);
+            this.boxIPA.Location = new System.Drawing.Point(1016, 429);
+            this.boxIPA.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxIPA.Name = "boxIPA";
-            this.boxIPA.Size = new System.Drawing.Size(69, 24);
+            this.boxIPA.Size = new System.Drawing.Size(102, 33);
             this.boxIPA.TabIndex = 285;
             this.boxIPA.TabStop = false;
             // 
             // boxSwedish
             // 
             this.boxSwedish.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxSwedish.Location = new System.Drawing.Point(86, 283);
+            this.boxSwedish.Location = new System.Drawing.Point(129, 435);
+            this.boxSwedish.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxSwedish.Name = "boxSwedish";
-            this.boxSwedish.Size = new System.Drawing.Size(417, 24);
+            this.boxSwedish.Size = new System.Drawing.Size(624, 33);
             this.boxSwedish.TabIndex = 267;
             // 
             // labelIPA
             // 
             this.labelIPA.AutoSize = true;
             this.labelIPA.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelIPA.Location = new System.Drawing.Point(642, 283);
+            this.labelIPA.Location = new System.Drawing.Point(963, 435);
+            this.labelIPA.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelIPA.Name = "labelIPA";
-            this.labelIPA.Size = new System.Drawing.Size(29, 16);
+            this.labelIPA.Size = new System.Drawing.Size(44, 25);
             this.labelIPA.TabIndex = 281;
             this.labelIPA.Text = "IPA";
             // 
@@ -576,9 +593,10 @@ namespace Svenska
             // 
             this.labelEnglish.AutoSize = true;
             this.labelEnglish.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelEnglish.Location = new System.Drawing.Point(27, 399);
+            this.labelEnglish.Location = new System.Drawing.Point(40, 614);
+            this.labelEnglish.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelEnglish.Name = "labelEnglish";
-            this.labelEnglish.Size = new System.Drawing.Size(52, 16);
+            this.labelEnglish.Size = new System.Drawing.Size(76, 25);
             this.labelEnglish.TabIndex = 279;
             this.labelEnglish.Text = "English";
             // 
@@ -586,36 +604,40 @@ namespace Svenska
             // 
             this.labelSwedish.AutoSize = true;
             this.labelSwedish.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSwedish.Location = new System.Drawing.Point(31, 283);
+            this.labelSwedish.Location = new System.Drawing.Point(46, 435);
+            this.labelSwedish.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelSwedish.Name = "labelSwedish";
-            this.labelSwedish.Size = new System.Drawing.Size(59, 16);
+            this.labelSwedish.Size = new System.Drawing.Size(87, 25);
             this.labelSwedish.TabIndex = 278;
             this.labelSwedish.Text = "Swedish";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(14, 99);
+            this.label2.Location = new System.Drawing.Point(21, 152);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(49, 13);
+            this.label2.Size = new System.Drawing.Size(72, 20);
             this.label2.TabIndex = 276;
             this.label2.Text = "AuxFunc";
             // 
             // labelExFunc
             // 
             this.labelExFunc.AutoSize = true;
-            this.labelExFunc.Location = new System.Drawing.Point(14, 133);
+            this.labelExFunc.Location = new System.Drawing.Point(21, 205);
+            this.labelExFunc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelExFunc.Name = "labelExFunc";
-            this.labelExFunc.Size = new System.Drawing.Size(43, 13);
+            this.labelExFunc.Size = new System.Drawing.Size(63, 20);
             this.labelExFunc.TabIndex = 313;
             this.labelExFunc.Text = "ExFunc";
             // 
             // labelTense
             // 
             this.labelTense.AutoSize = true;
-            this.labelTense.Location = new System.Drawing.Point(25, 57);
+            this.labelTense.Location = new System.Drawing.Point(38, 88);
+            this.labelTense.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelTense.Name = "labelTense";
-            this.labelTense.Size = new System.Drawing.Size(37, 13);
+            this.labelTense.Size = new System.Drawing.Size(53, 20);
             this.labelTense.TabIndex = 275;
             this.labelTense.Text = "Tense";
             // 
@@ -659,9 +681,10 @@ namespace Svenska
             "Work",
             "Travel",
             "Unknown"});
-            this.comboBoxAuxFunc.Location = new System.Drawing.Point(69, 92);
+            this.comboBoxAuxFunc.Location = new System.Drawing.Point(104, 142);
+            this.comboBoxAuxFunc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxAuxFunc.Name = "comboBoxAuxFunc";
-            this.comboBoxAuxFunc.Size = new System.Drawing.Size(150, 26);
+            this.comboBoxAuxFunc.Size = new System.Drawing.Size(223, 37);
             this.comboBoxAuxFunc.TabIndex = 274;
             this.comboBoxAuxFunc.TabStop = false;
             this.comboBoxAuxFunc.SelectedIndexChanged += new System.EventHandler(this.comboBoxAuxFunc_SelectedIndexChanged);
@@ -686,9 +709,10 @@ namespace Svenska
             "Noun",
             "Verb",
             "Unknown"});
-            this.comboBoxExFunc.Location = new System.Drawing.Point(69, 125);
+            this.comboBoxExFunc.Location = new System.Drawing.Point(104, 192);
+            this.comboBoxExFunc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxExFunc.Name = "comboBoxExFunc";
-            this.comboBoxExFunc.Size = new System.Drawing.Size(150, 26);
+            this.comboBoxExFunc.Size = new System.Drawing.Size(223, 37);
             this.comboBoxExFunc.TabIndex = 314;
             this.comboBoxExFunc.TabStop = false;
             this.comboBoxExFunc.SelectedIndexChanged += new System.EventHandler(this.comboBoxExFunc_SelectedIndexChanged);
@@ -706,9 +730,10 @@ namespace Svenska
             "Future Helper",
             "Past Participle",
             "Verb"});
-            this.comboBoxTense.Location = new System.Drawing.Point(68, 51);
+            this.comboBoxTense.Location = new System.Drawing.Point(102, 78);
+            this.comboBoxTense.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxTense.Name = "comboBoxTense";
-            this.comboBoxTense.Size = new System.Drawing.Size(151, 26);
+            this.comboBoxTense.Size = new System.Drawing.Size(224, 37);
             this.comboBoxTense.TabIndex = 273;
             this.comboBoxTense.TabStop = false;
             this.comboBoxTense.SelectedIndexChanged += new System.EventHandler(this.comboBoxTense_SelectedIndexChanged);
@@ -718,9 +743,10 @@ namespace Svenska
             this.buttonCommit.BackColor = System.Drawing.Color.Red;
             this.buttonCommit.Enabled = false;
             this.buttonCommit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonCommit.Location = new System.Drawing.Point(165, 14);
+            this.buttonCommit.Location = new System.Drawing.Point(248, 22);
+            this.buttonCommit.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.buttonCommit.Name = "buttonCommit";
-            this.buttonCommit.Size = new System.Drawing.Size(75, 30);
+            this.buttonCommit.Size = new System.Drawing.Size(112, 46);
             this.buttonCommit.TabIndex = 270;
             this.buttonCommit.Text = "Commit";
             this.buttonCommit.UseVisualStyleBackColor = false;
@@ -729,9 +755,10 @@ namespace Svenska
             // labelWFunc
             // 
             this.labelWFunc.AutoSize = true;
-            this.labelWFunc.Location = new System.Drawing.Point(20, 25);
+            this.labelWFunc.Location = new System.Drawing.Point(30, 38);
+            this.labelWFunc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelWFunc.Name = "labelWFunc";
-            this.labelWFunc.Size = new System.Drawing.Size(42, 13);
+            this.labelWFunc.Size = new System.Drawing.Size(60, 20);
             this.labelWFunc.TabIndex = 272;
             this.labelWFunc.Text = "WFunc";
             // 
@@ -752,9 +779,10 @@ namespace Svenska
             "Abbreviation",
             "Interjection",
             "Unknown"});
-            this.comboBoxWFunc.Location = new System.Drawing.Point(68, 16);
+            this.comboBoxWFunc.Location = new System.Drawing.Point(102, 25);
+            this.comboBoxWFunc.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.comboBoxWFunc.Name = "comboBoxWFunc";
-            this.comboBoxWFunc.Size = new System.Drawing.Size(150, 26);
+            this.comboBoxWFunc.Size = new System.Drawing.Size(223, 37);
             this.comboBoxWFunc.TabIndex = 269;
             this.comboBoxWFunc.SelectedIndexChanged += new System.EventHandler(this.comboBoxWFunc_SelectedIndexChanged);
             // 
@@ -762,19 +790,20 @@ namespace Svenska
             // 
             this.labelLevel.AutoSize = true;
             this.labelLevel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelLevel.Location = new System.Drawing.Point(535, 283);
+            this.labelLevel.Location = new System.Drawing.Point(802, 435);
+            this.labelLevel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelLevel.Name = "labelLevel";
-            this.labelLevel.Size = new System.Drawing.Size(44, 16);
+            this.labelLevel.Size = new System.Drawing.Size(65, 25);
             this.labelLevel.TabIndex = 271;
             this.labelLevel.Text = "Level:";
             // 
             // labelCorner
             // 
             this.labelCorner.AutoSize = true;
-            this.labelCorner.Location = new System.Drawing.Point(1249, 612);
-            this.labelCorner.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelCorner.Location = new System.Drawing.Point(1350, 930);
+            this.labelCorner.Visible = false;
             this.labelCorner.Name = "labelCorner";
-            this.labelCorner.Size = new System.Drawing.Size(10, 13);
+            this.labelCorner.Size = new System.Drawing.Size(13, 20);
             this.labelCorner.TabIndex = 308;
             this.labelCorner.Text = ".";
             // 
@@ -782,38 +811,38 @@ namespace Svenska
             // 
             this.labelInfinitive.AutoSize = true;
             this.labelInfinitive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelInfinitive.Location = new System.Drawing.Point(27, 540);
-            this.labelInfinitive.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelInfinitive.Location = new System.Drawing.Point(40, 831);
             this.labelInfinitive.Name = "labelInfinitive";
-            this.labelInfinitive.Size = new System.Drawing.Size(59, 17);
+            this.labelInfinitive.Size = new System.Drawing.Size(82, 25);
             this.labelInfinitive.TabIndex = 309;
             this.labelInfinitive.Text = "Infinitive";
             // 
             // boxInfinitive
             // 
             this.boxInfinitive.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxInfinitive.Location = new System.Drawing.Point(86, 538);
-            this.boxInfinitive.Margin = new System.Windows.Forms.Padding(2);
+            this.boxInfinitive.Location = new System.Drawing.Point(129, 828);
             this.boxInfinitive.Name = "boxInfinitive";
-            this.boxInfinitive.Size = new System.Drawing.Size(386, 23);
+            this.boxInfinitive.Size = new System.Drawing.Size(577, 30);
             this.boxInfinitive.TabIndex = 310;
             // 
             // labelFrequency
             // 
             this.labelFrequency.AutoSize = true;
             this.labelFrequency.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelFrequency.Location = new System.Drawing.Point(-3, 11);
+            this.labelFrequency.Location = new System.Drawing.Point(-4, 17);
+            this.labelFrequency.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelFrequency.Name = "labelFrequency";
-            this.labelFrequency.Size = new System.Drawing.Size(72, 16);
+            this.labelFrequency.Size = new System.Drawing.Size(105, 25);
             this.labelFrequency.TabIndex = 313;
             this.labelFrequency.Text = "Frequency";
             // 
             // boxFrequency
             // 
             this.boxFrequency.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxFrequency.Location = new System.Drawing.Point(75, 6);
+            this.boxFrequency.Location = new System.Drawing.Point(112, 9);
+            this.boxFrequency.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxFrequency.Name = "boxFrequency";
-            this.boxFrequency.Size = new System.Drawing.Size(48, 24);
+            this.boxFrequency.Size = new System.Drawing.Size(70, 33);
             this.boxFrequency.TabIndex = 314;
             this.boxFrequency.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.boxFrequency.TextChanged += new System.EventHandler(this.boxFrequency_TextChanged);
@@ -822,21 +851,22 @@ namespace Svenska
             // 
             this.labelEPhrase.AutoSize = true;
             this.labelEPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelEPhrase.Location = new System.Drawing.Point(25, 455);
+            this.labelEPhrase.Location = new System.Drawing.Point(38, 700);
+            this.labelEPhrase.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelEPhrase.Name = "labelEPhrase";
-            this.labelEPhrase.Size = new System.Drawing.Size(52, 32);
+            this.labelEPhrase.Size = new System.Drawing.Size(76, 50);
             this.labelEPhrase.TabIndex = 280;
             this.labelEPhrase.Text = "English\r\nPhrase\r\n";
             // 
             // boxEnglishPhrase
             // 
             this.boxEnglishPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxEnglishPhrase.Location = new System.Drawing.Point(86, 430);
+            this.boxEnglishPhrase.Location = new System.Drawing.Point(129, 662);
+            this.boxEnglishPhrase.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxEnglishPhrase.Multiline = true;
             this.boxEnglishPhrase.Name = "boxEnglishPhrase";
             this.boxEnglishPhrase.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.boxEnglishPhrase.Size = new System.Drawing.Size(494, 100);
-            this.boxEnglishPhrase.WordWrap = true;
+            this.boxEnglishPhrase.Size = new System.Drawing.Size(739, 152);
             this.boxEnglishPhrase.TabIndex = 288;
             this.boxEnglishPhrase.TabStop = false;
             // 
@@ -844,21 +874,22 @@ namespace Svenska
             // 
             this.labelSPhrase.AutoSize = true;
             this.labelSPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSPhrase.Location = new System.Drawing.Point(28, 333);
+            this.labelSPhrase.Location = new System.Drawing.Point(42, 512);
+            this.labelSPhrase.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelSPhrase.Name = "labelSPhrase";
-            this.labelSPhrase.Size = new System.Drawing.Size(59, 32);
+            this.labelSPhrase.Size = new System.Drawing.Size(87, 50);
             this.labelSPhrase.TabIndex = 282;
             this.labelSPhrase.Text = "Swedish\r\nPhrase";
             // 
             // boxSwedishPhrase
             // 
             this.boxSwedishPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.boxSwedishPhrase.Location = new System.Drawing.Point(86, 311);
+            this.boxSwedishPhrase.Location = new System.Drawing.Point(129, 478);
+            this.boxSwedishPhrase.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.boxSwedishPhrase.Multiline = true;
             this.boxSwedishPhrase.Name = "boxSwedishPhrase";
             this.boxSwedishPhrase.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.boxSwedishPhrase.Size = new System.Drawing.Size(494, 110);
-            this.boxSwedishPhrase.WordWrap = true;
+            this.boxSwedishPhrase.Size = new System.Drawing.Size(739, 126);
             this.boxSwedishPhrase.TabIndex = 287;
             this.boxSwedishPhrase.TabStop = false;
             // 
@@ -876,11 +907,9 @@ namespace Svenska
             this.groupFunc.Controls.Add(this.boxTense);
             this.groupFunc.Controls.Add(this.boxAuxFunc);
             this.groupFunc.Controls.Add(this.boxExFunc);
-            this.groupFunc.Location = new System.Drawing.Point(599, 309);
-            this.groupFunc.Margin = new System.Windows.Forms.Padding(2);
+            this.groupFunc.Location = new System.Drawing.Point(898, 475);
             this.groupFunc.Name = "groupFunc";
-            this.groupFunc.Padding = new System.Windows.Forms.Padding(2);
-            this.groupFunc.Size = new System.Drawing.Size(280, 162);
+            this.groupFunc.Size = new System.Drawing.Size(420, 249);
             this.groupFunc.TabIndex = 311;
             this.groupFunc.TabStop = false;
             this.groupFunc.Text = "groupFunc";
@@ -890,11 +919,9 @@ namespace Svenska
             this.groupCommit.Controls.Add(this.buttonClearData);
             this.groupCommit.Controls.Add(this.buttonCommit);
             this.groupCommit.Controls.Add(this.buttonTest);
-            this.groupCommit.Location = new System.Drawing.Point(645, 476);
-            this.groupCommit.Margin = new System.Windows.Forms.Padding(2);
+            this.groupCommit.Location = new System.Drawing.Point(968, 732);
             this.groupCommit.Name = "groupCommit";
-            this.groupCommit.Padding = new System.Windows.Forms.Padding(2);
-            this.groupCommit.Size = new System.Drawing.Size(248, 52);
+            this.groupCommit.Size = new System.Drawing.Size(372, 80);
             this.groupCommit.TabIndex = 312;
             this.groupCommit.TabStop = false;
             this.groupCommit.Text = "groupCommit";
@@ -903,9 +930,11 @@ namespace Svenska
             // 
             this.groupBoxFrequency.Controls.Add(this.labelFrequency);
             this.groupBoxFrequency.Controls.Add(this.boxFrequency);
-            this.groupBoxFrequency.Location = new System.Drawing.Point(501, 538);
+            this.groupBoxFrequency.Location = new System.Drawing.Point(752, 828);
+            this.groupBoxFrequency.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.groupBoxFrequency.Name = "groupBoxFrequency";
-            this.groupBoxFrequency.Size = new System.Drawing.Size(130, 35);
+            this.groupBoxFrequency.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.groupBoxFrequency.Size = new System.Drawing.Size(195, 54);
             this.groupBoxFrequency.TabIndex = 315;
             this.groupBoxFrequency.TabStop = false;
             this.groupBoxFrequency.Visible = false;
@@ -913,28 +942,28 @@ namespace Svenska
             // textFrench
             // 
             this.textFrench.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textFrench.Location = new System.Drawing.Point(86, 572);
+            this.textFrench.Location = new System.Drawing.Point(129, 880);
+            this.textFrench.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.textFrench.Name = "textFrench";
-            this.textFrench.Size = new System.Drawing.Size(386, 22);
+            this.textFrench.Size = new System.Drawing.Size(577, 30);
             this.textFrench.TabIndex = 317;
             // 
             // labelFrench
             // 
             this.labelFrench.AutoSize = true;
             this.labelFrench.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelFrench.Location = new System.Drawing.Point(27, 577);
-            this.labelFrench.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelFrench.Location = new System.Drawing.Point(40, 888);
             this.labelFrench.Name = "labelFrench";
-            this.labelFrench.Size = new System.Drawing.Size(52, 17);
+            this.labelFrench.Size = new System.Drawing.Size(73, 25);
             this.labelFrench.TabIndex = 318;
             this.labelFrench.Text = "French";
             // 
             // DataForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(913, 620);
+            this.AutoSize = false;
+            this.ClientSize = new System.Drawing.Size(1370, 954);
             this.Controls.Add(this.labelFrench);
             this.Controls.Add(this.textFrench);
             this.Controls.Add(this.groupBoxFrequency);
@@ -962,6 +991,7 @@ namespace Svenska
             this.Controls.Add(this.swedishBindingNavigator);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "DataForm";
             this.Text = "DataForm";
             this.Load += new System.EventHandler(this.DataForm_Load);

@@ -1,0 +1,19 @@
+Search Options - Search English now correctly disables Ignore Umlauts and Honor Umlauts, however the Umlaut items should also not be visible in English Search Mode. 
+
+Phrase boxes and memos should only be saved when so instructed via a context menu (see next bug).
+
+Memo saving when not told to. This is probably a result of bug reported as : "Memos should be treated like phrase boxes. ie: saved automatically in database." Phrase Boxes should not be saved automatically.
+I entered and saved "Test Memo" went Previous then Next, Fine
+I highlighted "Test Memo" and entered Ctrl+C to copy the text, Fine.
+I entered Ctrl+V as a test, but did not enter Context-Save.
+It pasted an old search.
+I went Previous then Next, the old search appeared.
+Besides fixing this bug so that Ctrl+V/S/X work correctly, I want to add "Copy" and "Paste" to the Memo Context menu.
+I should be able to either Save pasted text or Search for it.
+
+Next Options - Show Statistics and Reset Statistics are moot. There are no Statistics to show. This is not an immediate concern. I have made them Not Visible.
+
+In (local)Debug Mode, Frequency is shown. I have added "Level" below it. Please put the Level of the current word in it, make it editable and save via Context menu if changed. This will need a warning that Level changes will affect Search and Random Review - "".
+After Levels are changed Search and Random Practice will not work correctly until File-Sort French SQL Database has been executed. Closing and restarting LesMots is also recommended.
+
+I accidently deleted "showKnownPercentTSMI_Click" please restore it and change the Menu item test to "Shown Known Percentage".

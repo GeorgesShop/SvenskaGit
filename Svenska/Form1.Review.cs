@@ -481,6 +481,50 @@ namespace Svenska
             return false;
         }
 
+        /// <summary>
+        /// Known is user mark 1 or 3. My words is user mark 2 or 3. Same column as LesMots.
+        /// </summary>
+        private void CountRangeMarks (string levelText, string indexText, out int total, out int known, out int mine)
+        {
+            total = 0;
+            known = 0;
+            mine = 0;
+            string col = _reviewUserColumn;
+            bool hasCol = svenskaDataSet.Swedish.Columns.Contains(col);
+            int minLevel = 0, maxLevel = 0;
+            int first = 0, last = 0;
+            bool byIndex = false;
+            bool byLevel = false;
+            if (!string.IsNullOrEmpty(indexText) && indexText.Trim().Length > 0)
+            {
+                if (!TryParseIndexRange(indexText.Trim(), out first, out last)) return;
+                byIndex = true;
+            }
+            else if (!string.IsNullOrEmpty(levelText) && levelText.Trim().Length > 0)
+            {
+                if (!TryParseReviewLevelRange(levelText.Trim(), out minLevel, out maxLevel)) return;
+                byLevel = true;
+            }
+            else return;
+
+            for (int i = 0; i < svenskaDataSet.Swedish.Count; i++)
+            {
+                if (byIndex && (i < first - 1 || i > last - 1)) continue;
+                if (byLevel)
+                {
+                    object raw = svenskaDataSet.Swedish[i]["sLevel"];
+                    int level;
+                    if (raw == null || raw == DBNull.Value || !int.TryParse(raw.ToString(), out level)) continue;
+                    if (level < minLevel || level > maxLevel) continue;
+                }
+                total++;
+                if (!hasCol) continue;
+                string value = FieldText(svenskaDataSet.Swedish[i][col]);
+                if (value == "1" || value == "3") known++;
+                if (value == "2" || value == "3") mine++;
+            }
+        }
+
         private void StartReviewByRange ()
         {
             if (IsInSearchMode())
@@ -551,6 +595,12 @@ namespace Svenska
                 TextBox indexBox = new TextBox();
                 Label rangeCaption = new Label();
                 TextBox rangeDisplay = new TextBox();
+                Label knownLabel = new Label();
+                TextBox knownCountBox = new TextBox();
+                TextBox knownPercentBox = new TextBox();
+                Label myLabel = new Label();
+                TextBox myCountBox = new TextBox();
+                TextBox myPercentBox = new TextBox();
                 Button okButton = new Button();
                 Button cancelButton = new Button();
 
@@ -560,7 +610,9 @@ namespace Svenska
                 const int indexInputWidth = 88;
                 const int rangeDisplayWidth = 80;
                 const int rangeDisplayGap = 8;
-                int clientHeight = 200;
+                const int statBoxWidth = 56;
+                const int statGap = 6;
+                int clientHeight = 274;
 
                 promptForm.Text = ReviewLevelRangeDialogTitle;
                 promptForm.FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -573,6 +625,8 @@ namespace Svenska
                 levelLabel.Text = ReviewLevelRangeLevelPrompt;
                 indexLabel.Text = string.Format(ReviewLevelRangeIndexPromptFormat, eof);
                 rangeCaption.Text = ReviewLevelRangeClearHint;
+                knownLabel.Text = "Words Known in Range:";
+                myLabel.Text = "My Words in Range:";
                 okButton.Text = "OK";
                 cancelButton.Text = "Cancel";
                 okButton.Width = 75;
@@ -587,9 +641,14 @@ namespace Svenska
 
                 int captionWidth = TextRenderer.MeasureText(rangeCaption.Text, promptForm.Font).Width;
                 int rangeRowWidth = sideMargin + captionWidth + rangeDisplayGap + rangeDisplayWidth + sideMargin;
+                int knownLabelWidth = TextRenderer.MeasureText(knownLabel.Text, promptForm.Font).Width;
+                int myLabelWidth = TextRenderer.MeasureText(myLabel.Text, promptForm.Font).Width;
+                int statLabelWidth = Math.Max(knownLabelWidth, myLabelWidth);
+                int statRowWidth = sideMargin + statLabelWidth + statGap + statBoxWidth + statGap + statBoxWidth + sideMargin;
                 int buttonRowWidth = okButton.Width + 6 + cancelButton.Width + sideMargin * 2;
                 int width = Math.Max(maxLineWidth + sideMargin * 2 + extraMargin, buttonRowWidth);
                 width = Math.Max(width, rangeRowWidth);
+                width = Math.Max(width, statRowWidth);
                 promptForm.ClientSize = new Size(width, clientHeight);
 
                 levelLabel.Left = sideMargin;
@@ -626,12 +685,41 @@ namespace Svenska
                 rangeDisplay.BorderStyle = BorderStyle.Fixed3D;
                 rangeDisplay.BackColor = SystemColors.Window;
 
+                knownLabel.Left = sideMargin;
+                knownLabel.Top = 164;
+                knownLabel.AutoSize = true;
+                myLabel.Left = sideMargin;
+                myLabel.Top = 196;
+                myLabel.AutoSize = true;
+
+                knownCountBox.Left = sideMargin + statLabelWidth + statGap;
+                knownCountBox.Top = 160;
+                knownCountBox.Width = statBoxWidth;
+                knownCountBox.ReadOnly = true;
+                knownCountBox.TabStop = false;
+                knownPercentBox.Left = knownCountBox.Left + statBoxWidth + statGap;
+                knownPercentBox.Top = 160;
+                knownPercentBox.Width = statBoxWidth;
+                knownPercentBox.ReadOnly = true;
+                knownPercentBox.TabStop = false;
+
+                myCountBox.Left = knownCountBox.Left;
+                myCountBox.Top = 192;
+                myCountBox.Width = statBoxWidth;
+                myCountBox.ReadOnly = true;
+                myCountBox.TabStop = false;
+                myPercentBox.Left = knownPercentBox.Left;
+                myPercentBox.Top = 192;
+                myPercentBox.Width = statBoxWidth;
+                myPercentBox.ReadOnly = true;
+                myPercentBox.TabStop = false;
+
                 okButton.Left = width - 168;
-                okButton.Top = 162;
+                okButton.Top = 230;
                 okButton.DialogResult = DialogResult.OK;
 
                 cancelButton.Left = width - 87;
-                cancelButton.Top = 162;
+                cancelButton.Top = 230;
                 cancelButton.DialogResult = DialogResult.Cancel;
 
                 Action updateRangeDisplay = delegate ()
@@ -652,6 +740,25 @@ namespace Svenska
                     }
                     else
                         rangeDisplay.Text = "";
+
+                    int total;
+                    int known;
+                    int mine;
+                    CountRangeMarks(levelBox.Text, indexBox.Text, out total, out known, out mine);
+                    if (total <= 0)
+                    {
+                        knownCountBox.Text = "";
+                        knownPercentBox.Text = "";
+                        myCountBox.Text = "";
+                        myPercentBox.Text = "";
+                    }
+                    else
+                    {
+                        knownCountBox.Text = known.ToString();
+                        knownPercentBox.Text = string.Format("{0:0%}", (float)known / total);
+                        myCountBox.Text = mine.ToString();
+                        myPercentBox.Text = string.Format("{0:0%}", (float)mine / total);
+                    }
                 };
 
                 levelBox.TextChanged += delegate { updateRangeDisplay(); };
@@ -664,6 +771,12 @@ namespace Svenska
                 promptForm.Controls.Add(indexBox);
                 promptForm.Controls.Add(rangeCaption);
                 promptForm.Controls.Add(rangeDisplay);
+                promptForm.Controls.Add(knownLabel);
+                promptForm.Controls.Add(knownCountBox);
+                promptForm.Controls.Add(knownPercentBox);
+                promptForm.Controls.Add(myLabel);
+                promptForm.Controls.Add(myCountBox);
+                promptForm.Controls.Add(myPercentBox);
                 promptForm.Controls.Add(okButton);
                 promptForm.Controls.Add(cancelButton);
                 promptForm.AcceptButton = okButton;

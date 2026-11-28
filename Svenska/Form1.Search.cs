@@ -132,6 +132,8 @@ namespace Svenska
             _searchOptions.UmlautChoicesEnabled = !englishSearchTSMI.Checked && !radioButtonE.Checked;
             accentInsensitiveTSMI.Enabled = _searchOptions.UmlautChoicesEnabled;
             showAllForSearchsTSMI.Enabled = _searchOptions.UmlautChoicesEnabled;
+            accentInsensitiveTSMI.Visible = _searchOptions.UmlautChoicesEnabled;
+            showAllForSearchsTSMI.Visible = _searchOptions.UmlautChoicesEnabled;
 
             SearchContextMenuHelper.SyncMenus(_ctxSearchButton, _searchOptions);
 
@@ -199,12 +201,14 @@ namespace Svenska
             SyncSearchOptionMenus();
         }
 
-        /// <summary>English search does not use å/ä/ö matching, so those options are disabled.</summary>
+        /// <summary>English search does not use å/ä/ö matching, so those options are hidden.</summary>
         private void ApplyUmlautChoicesEnabled()
         {
             bool enable = !englishSearchTSMI.Checked && !radioButtonE.Checked;
             accentInsensitiveTSMI.Enabled = enable;
             showAllForSearchsTSMI.Enabled = enable;
+            accentInsensitiveTSMI.Visible = enable;
+            showAllForSearchsTSMI.Visible = enable;
             if (_searchOptions != null)
                 _searchOptions.UmlautChoicesEnabled = enable;
             SearchContextMenuHelper.SetUmlautChoicesEnabled(_ctxSearchButton, enable);
@@ -452,10 +456,7 @@ namespace Svenska
                 return;
             }
 
-            // Save a memo edit on this row, then stop tracking so the query is not written onto the hit.
-            PersistMemoFromEntryBox();
-            _entryBoxHoldsMemo = false;
-
+            // The query stays in entryBox and is not written to Memo.
             buttonSearch.BackColor = Color.Orange;
             _savedBindingPosition = swedishBindingSource.Position;
             _positionSaved = true;

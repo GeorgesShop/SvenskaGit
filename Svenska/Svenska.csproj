@@ -77,6 +77,12 @@
     <Compile Include="RenameUserCaptionDialog.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FormSources.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSources.Designer.cs">
+      <DependentUpon>FormSources.cs</DependentUpon>
+    </Compile>
     <Compile Include="SwedishSearchEngine.cs" />
     <Compile Include="SearchContextMenuHelper.cs" />
     <Compile Include="DataForm.cs">
@@ -98,6 +104,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DataForm.resx">
       <DependentUpon>DataForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSources.resx">
+      <DependentUpon>FormSources.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

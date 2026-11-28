@@ -73,7 +73,6 @@ namespace Svenska
 
         private void SvenskaForm1_MainFormClosing (object sender, FormClosingEventArgs e)
         {
-            PersistMemoFromEntryBox();
             SaveShutdownState();
         }
 
@@ -84,6 +83,7 @@ namespace Svenska
 
         private void Form1_Load (object sender, EventArgs e)
         {
+            FormLayout.FitClientToControls(this);
             try
             {
                 Directory.CreateDirectory(rootdir);
@@ -554,22 +554,17 @@ namespace Svenska
             ApplyFrequencyVisibility(showAll);
 
             // Shared entryBox (LesMots-style): search query + memo.
-            // Show Memo for Show Memos / Show All / Debug, and only when not in search mode
-            // so an active/in-progress search string is not overwritten.
+            // Show the saved Memo for Show Memos / Show All / Debug, and only when not in search mode
+            // so an active search string is not overwritten. Unsaved box text is not written here.
             if (!IsInSearchMode())
             {
-                PersistMemoFromEntryBox();
                 if (showMemosTSMI.Checked || showAll || debug)
                 {
                     entryBox.Visible = true;
                     entryBox.Text = CurrentField("Memo");
-                    RememberMemoBaseline();
                 }
                 else
-                {
-                    _entryBoxHoldsMemo = false;
                     entryBox.Text = "";
-                }
             }
 
             CheckSoundFiles();
@@ -708,6 +703,8 @@ namespace Svenska
             groupFrequency.Visible = show;
             boxFrequency.Visible = show;
             labelFrequency.Visible = show;
+            groupLevel.Visible = show;
+            boxLevel.Text = CurrentField("sLevel");
         }
 
         private void AfterBindingNavigatorMove (int skipDirection)
@@ -723,7 +720,6 @@ namespace Svenska
         {
             int last = BindingLastIndex();
             if (last < 0) return;
-            PersistMemoFromEntryBox();
             int step = delta >= 0 ? 1 : -1;
             bool skipKnown = step > 0 ? skipKnownTSMI.Checked : skipKnownOnPreviousTSMI.Checked;
             int pos = swedishBindingSource.Position;
@@ -1120,18 +1116,13 @@ namespace Svenska
         private void showMemosTSMI_Click (object sender, EventArgs e)
         {
             if (IsInSearchMode()) return;
-            PersistMemoFromEntryBox();
             if (showMemosTSMI.Checked || DebugModeTSMI.Checked)
             {
                 entryBox.Visible = true;
                 entryBox.Text = CurrentField("Memo");
-                RememberMemoBaseline();
             }
             else
-            {
-                _entryBoxHoldsMemo = false;
                 entryBox.Text = "";
-            }
         }
 
         private void plusPictureTSMI_Click (object sender, EventArgs e)
@@ -1228,6 +1219,19 @@ namespace Svenska
                 DataBaseExists = svenskaDataSet.Swedish.Count > 0;
             refreshBoxes(false);
             refreshButtons();
+        }
+
+        private void photoSourcesTSMI_Click (object sender, EventArgs e)
+        {
+            using (FormSources sources = new FormSources())
+            {
+                if (sources.ShowDialog(this) != DialogResult.OK)
+                    return;
+            }
+            if (pictureBox1.Visible)
+                ShowPicture();
+            else
+                CheckJPG();
         }
 
     }

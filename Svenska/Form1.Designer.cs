@@ -50,6 +50,7 @@
             this.deleteAllMemosTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.addVocabularyTSMI = new System.Windows.Forms.ToolStripMenuItem();
+            this.photoSourcesTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.sortSQLDatabaseTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.downloadSQLToFileTSMI = new System.Windows.Forms.ToolStripMenuItem();
@@ -79,7 +80,6 @@
             this.optionsTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.skipKnownTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.skipKnownOnPreviousTSMI = new System.Windows.Forms.ToolStripMenuItem();
-            this.currentPositionTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.nextOnKnownTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.showKnownPercentTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.showStatisticsTSMI = new System.Windows.Forms.ToolStripMenuItem();
@@ -130,6 +130,7 @@
             this.verbsTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.adverbsTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.currentPositionTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.userStudyItemsTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.randomReviewOrderTSMI = new System.Windows.Forms.ToolStripMenuItem();
             this.helpTSMI = new System.Windows.Forms.ToolStripMenuItem();
@@ -194,6 +195,9 @@
             this.buttonFrench = new System.Windows.Forms.Button();
             this.boxFrench = new System.Windows.Forms.TextBox();
             this.groupFrequency = new System.Windows.Forms.GroupBox();
+            this.groupLevel = new System.Windows.Forms.GroupBox();
+            this.boxLevel = new System.Windows.Forms.TextBox();
+            this.labelLevel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.swedishBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.svenskaDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.swedishBindingNavigator)).BeginInit();
@@ -205,6 +209,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numberUpDown)).BeginInit();
             this.groupPageSize.SuspendLayout();
             this.groupFrequency.SuspendLayout();
+            this.groupLevel.SuspendLayout();
             this.SuspendLayout();
             // 
             // swedishBindingSource
@@ -214,7 +219,6 @@
             // 
             // svenskaDataSet
             // 
-            this.svenskaDataSet.DataSetName = "SvenskaDataSet";
             this.svenskaDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // swedishTableAdapter
@@ -349,6 +353,7 @@
             this.deleteAllMemosTSMI,
             this.toolStripSeparator3,
             this.addVocabularyTSMI,
+            this.photoSourcesTSMI,
             this.toolStripSeparator1,
             this.sortSQLDatabaseTSMI,
             this.downloadSQLToFileTSMI,
@@ -391,6 +396,13 @@
             this.addVocabularyTSMI.Size = new System.Drawing.Size(273, 32);
             this.addVocabularyTSMI.Text = "Add Vocabulary";
             this.addVocabularyTSMI.Click += new System.EventHandler(this.addVocabularyTSMI_Click);
+            // 
+            // photoSourcesTSMI
+            // 
+            this.photoSourcesTSMI.Name = "photoSourcesTSMI";
+            this.photoSourcesTSMI.Size = new System.Drawing.Size(273, 32);
+            this.photoSourcesTSMI.Text = "Photo Sources";
+            this.photoSourcesTSMI.Click += new System.EventHandler(this.photoSourcesTSMI_Click);
             // 
             // toolStripSeparator1
             // 
@@ -609,7 +621,6 @@
             this.optionsTSMI.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.skipKnownTSMI,
             this.skipKnownOnPreviousTSMI,
-            this.currentPositionTSMI,
             this.nextOnKnownTSMI,
             this.showKnownPercentTSMI,
             this.showStatisticsTSMI,
@@ -623,50 +634,45 @@
             this.skipKnownTSMI.Checked = true;
             this.skipKnownTSMI.CheckState = System.Windows.Forms.CheckState.Checked;
             this.skipKnownTSMI.Name = "skipKnownTSMI";
-            this.skipKnownTSMI.Size = new System.Drawing.Size(390, 32);
+            this.skipKnownTSMI.Size = new System.Drawing.Size(362, 32);
             this.skipKnownTSMI.Text = "Skip Known on Next";
             // 
             // skipKnownOnPreviousTSMI
             // 
             this.skipKnownOnPreviousTSMI.Name = "skipKnownOnPreviousTSMI";
-            this.skipKnownOnPreviousTSMI.Size = new System.Drawing.Size(390, 32);
+            this.skipKnownOnPreviousTSMI.Size = new System.Drawing.Size(362, 32);
             this.skipKnownOnPreviousTSMI.Text = "Skip Known on Previous";
-            // 
-            // currentPositionTSMI
-            // 
-            this.currentPositionTSMI.Checked = true;
-            this.currentPositionTSMI.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.currentPositionTSMI.Name = "currentPositionTSMI";
-            this.currentPositionTSMI.Size = new System.Drawing.Size(390, 32);
-            this.currentPositionTSMI.Text = "Start Reviews from Current Position";
             // 
             // nextOnKnownTSMI
             // 
             this.nextOnKnownTSMI.Checked = true;
             this.nextOnKnownTSMI.CheckState = System.Windows.Forms.CheckState.Checked;
             this.nextOnKnownTSMI.Name = "nextOnKnownTSMI";
-            this.nextOnKnownTSMI.Size = new System.Drawing.Size(390, 32);
+            this.nextOnKnownTSMI.Size = new System.Drawing.Size(362, 32);
             this.nextOnKnownTSMI.Text = "Next on Known";
             // 
             // showKnownPercentTSMI
             // 
             this.showKnownPercentTSMI.Name = "showKnownPercentTSMI";
-            this.showKnownPercentTSMI.Size = new System.Drawing.Size(390, 32);
-            this.showKnownPercentTSMI.Text = "Show Known";
+            this.showKnownPercentTSMI.Size = new System.Drawing.Size(362, 32);
+            this.showKnownPercentTSMI.Text = "Show Known Percentage";
+            this.showKnownPercentTSMI.Visible = false;
             // 
             // showStatisticsTSMI
             // 
             this.showStatisticsTSMI.Name = "showStatisticsTSMI";
-            this.showStatisticsTSMI.Size = new System.Drawing.Size(390, 32);
+            this.showStatisticsTSMI.Size = new System.Drawing.Size(362, 32);
             this.showStatisticsTSMI.Text = "Show Statistics";
+            this.showStatisticsTSMI.Visible = false;
             // 
             // autoReviewResetTSMI
             // 
             this.autoReviewResetTSMI.Checked = true;
             this.autoReviewResetTSMI.CheckState = System.Windows.Forms.CheckState.Checked;
             this.autoReviewResetTSMI.Name = "autoReviewResetTSMI";
-            this.autoReviewResetTSMI.Size = new System.Drawing.Size(390, 32);
+            this.autoReviewResetTSMI.Size = new System.Drawing.Size(362, 32);
             this.autoReviewResetTSMI.Text = "Auto Reset Statistics for Reviews";
+            this.autoReviewResetTSMI.Visible = false;
             // 
             // SettingsTSMI
             // 
@@ -781,6 +787,7 @@
             this.verbsTSMI,
             this.adverbsTSMI,
             this.toolStripSeparator4,
+            this.currentPositionTSMI,
             this.userStudyItemsTSMI,
             this.randomReviewOrderTSMI});
             this.reviewTSMI.Name = "reviewTSMI";
@@ -792,13 +799,13 @@
             this.allWordsTSMI.Checked = true;
             this.allWordsTSMI.CheckState = System.Windows.Forms.CheckState.Checked;
             this.allWordsTSMI.Name = "allWordsTSMI";
-            this.allWordsTSMI.Size = new System.Drawing.Size(276, 32);
+            this.allWordsTSMI.Size = new System.Drawing.Size(390, 32);
             this.allWordsTSMI.Text = "All Words";
             // 
             // reviewLevelRangeTSMI
             // 
             this.reviewLevelRangeTSMI.Name = "reviewLevelRangeTSMI";
-            this.reviewLevelRangeTSMI.Size = new System.Drawing.Size(276, 32);
+            this.reviewLevelRangeTSMI.Size = new System.Drawing.Size(390, 32);
             this.reviewLevelRangeTSMI.Text = "Review Level Range...";
             // 
             // categoriesTSMI
@@ -816,7 +823,7 @@
             this.timeTSMI,
             this.weatherTSMI});
             this.categoriesTSMI.Name = "categoriesTSMI";
-            this.categoriesTSMI.Size = new System.Drawing.Size(276, 32);
+            this.categoriesTSMI.Size = new System.Drawing.Size(390, 32);
             this.categoriesTSMI.Text = "Categories";
             // 
             // animalsTSMI
@@ -899,7 +906,7 @@
             this.idiomsAndPhrasesToolStripMenuItem,
             this.questionsToolStripMenuItem});
             this.extrasTSMI.Name = "extrasTSMI";
-            this.extrasTSMI.Size = new System.Drawing.Size(276, 32);
+            this.extrasTSMI.Size = new System.Drawing.Size(390, 32);
             this.extrasTSMI.Text = "Language";
             // 
             // antonymsToolStripMenuItem
@@ -965,55 +972,63 @@
             // nounsUtrumTSMI
             // 
             this.nounsUtrumTSMI.Name = "nounsUtrumTSMI";
-            this.nounsUtrumTSMI.Size = new System.Drawing.Size(276, 32);
+            this.nounsUtrumTSMI.Size = new System.Drawing.Size(390, 32);
             this.nounsUtrumTSMI.Text = "Nouns - Utrum";
             // 
             // nounsNeutrumTSMI
             // 
             this.nounsNeutrumTSMI.Name = "nounsNeutrumTSMI";
-            this.nounsNeutrumTSMI.Size = new System.Drawing.Size(276, 32);
+            this.nounsNeutrumTSMI.Size = new System.Drawing.Size(390, 32);
             this.nounsNeutrumTSMI.Text = "Nouns - Neutrum";
             // 
             // pronounsTSMI
             // 
             this.pronounsTSMI.Name = "pronounsTSMI";
-            this.pronounsTSMI.Size = new System.Drawing.Size(276, 32);
+            this.pronounsTSMI.Size = new System.Drawing.Size(390, 32);
             this.pronounsTSMI.Text = "Pronouns";
             // 
             // adjectivesTSMI
             // 
             this.adjectivesTSMI.Name = "adjectivesTSMI";
-            this.adjectivesTSMI.Size = new System.Drawing.Size(276, 32);
+            this.adjectivesTSMI.Size = new System.Drawing.Size(390, 32);
             this.adjectivesTSMI.Text = "Adjectives";
             // 
             // verbsTSMI
             // 
             this.verbsTSMI.Name = "verbsTSMI";
-            this.verbsTSMI.Size = new System.Drawing.Size(276, 32);
+            this.verbsTSMI.Size = new System.Drawing.Size(390, 32);
             this.verbsTSMI.Text = "Verbs";
             // 
             // adverbsTSMI
             // 
             this.adverbsTSMI.Name = "adverbsTSMI";
-            this.adverbsTSMI.Size = new System.Drawing.Size(276, 32);
+            this.adverbsTSMI.Size = new System.Drawing.Size(390, 32);
             this.adverbsTSMI.Text = "Adverbs";
             // 
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(273, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(387, 6);
+            // 
+            // currentPositionTSMI
+            // 
+            this.currentPositionTSMI.Checked = true;
+            this.currentPositionTSMI.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.currentPositionTSMI.Name = "currentPositionTSMI";
+            this.currentPositionTSMI.Size = new System.Drawing.Size(390, 32);
+            this.currentPositionTSMI.Text = "Start Reviews from Current Position";
             // 
             // userStudyItemsTSMI
             // 
             this.userStudyItemsTSMI.Name = "userStudyItemsTSMI";
-            this.userStudyItemsTSMI.Size = new System.Drawing.Size(276, 32);
+            this.userStudyItemsTSMI.Size = new System.Drawing.Size(390, 32);
             this.userStudyItemsTSMI.Text = "User (MY) Study Items";
             // 
             // randomReviewOrderTSMI
             // 
             this.randomReviewOrderTSMI.Enabled = false;
             this.randomReviewOrderTSMI.Name = "randomReviewOrderTSMI";
-            this.randomReviewOrderTSMI.Size = new System.Drawing.Size(276, 32);
+            this.randomReviewOrderTSMI.Size = new System.Drawing.Size(390, 32);
             this.randomReviewOrderTSMI.Text = "Random review order";
             // 
             // helpTSMI
@@ -1442,7 +1457,6 @@
             // 
             // boxEnglishPhrase
             // 
-            this.boxEnglishPhrase.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.swedishBindingSource, "EPhrase", true));
             this.boxEnglishPhrase.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.boxEnglishPhrase.Location = new System.Drawing.Point(645, 458);
             this.boxEnglishPhrase.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -1582,12 +1596,12 @@
             // 
             this.labelFrequency.AutoSize = true;
             this.labelFrequency.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelFrequency.Location = new System.Drawing.Point(18, 23);
+            this.labelFrequency.Location = new System.Drawing.Point(16, 21);
             this.labelFrequency.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelFrequency.Name = "labelFrequency";
-            this.labelFrequency.Size = new System.Drawing.Size(105, 25);
+            this.labelFrequency.Size = new System.Drawing.Size(111, 25);
             this.labelFrequency.TabIndex = 37;
-            this.labelFrequency.Text = "Frequency";
+            this.labelFrequency.Text = "Frequency:";
             // 
             // boxFrequency
             // 
@@ -1686,20 +1700,50 @@
             // 
             this.groupFrequency.Controls.Add(this.labelFrequency);
             this.groupFrequency.Controls.Add(this.boxFrequency);
-            this.groupFrequency.Location = new System.Drawing.Point(260, 514);
+            this.groupFrequency.Location = new System.Drawing.Point(255, 568);
             this.groupFrequency.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.groupFrequency.Name = "groupFrequency";
             this.groupFrequency.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.groupFrequency.Size = new System.Drawing.Size(249, 57);
+            this.groupFrequency.Size = new System.Drawing.Size(233, 57);
             this.groupFrequency.TabIndex = 169;
             this.groupFrequency.TabStop = false;
             this.groupFrequency.Visible = false;
+            // 
+            // groupLevel
+            // 
+            this.groupLevel.Controls.Add(this.boxLevel);
+            this.groupLevel.Controls.Add(this.labelLevel);
+            this.groupLevel.Location = new System.Drawing.Point(258, 501);
+            this.groupLevel.Name = "groupLevel";
+            this.groupLevel.Size = new System.Drawing.Size(160, 59);
+            this.groupLevel.TabIndex = 170;
+            this.groupLevel.TabStop = false;
+            this.groupLevel.Visible = false;
+            // 
+            // boxLevel
+            // 
+            this.boxLevel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.boxLevel.Location = new System.Drawing.Point(81, 17);
+            this.boxLevel.Name = "boxLevel";
+            this.boxLevel.Size = new System.Drawing.Size(54, 30);
+            this.boxLevel.TabIndex = 1;
+            // 
+            // labelLevel
+            // 
+            this.labelLevel.AutoSize = true;
+            this.labelLevel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelLevel.Location = new System.Drawing.Point(8, 20);
+            this.labelLevel.Name = "labelLevel";
+            this.labelLevel.Size = new System.Drawing.Size(65, 25);
+            this.labelLevel.TabIndex = 0;
+            this.labelLevel.Text = "Level:";
             // 
             // SvenskaForm1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1410, 862);
+            this.Controls.Add(this.groupLevel);
             this.Controls.Add(this.groupFrequency);
             this.Controls.Add(this.boxFrench);
             this.Controls.Add(this.buttonFrench);
@@ -1738,7 +1782,7 @@
             this.MainMenuStrip = this.menuStrip1;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "SvenskaForm1";
-            this.Text = "x";
+            this.Text = "Svenska";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.swedishBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.svenskaDataSet)).EndInit();
@@ -1757,6 +1801,8 @@
             this.groupPageSize.PerformLayout();
             this.groupFrequency.ResumeLayout(false);
             this.groupFrequency.PerformLayout();
+            this.groupLevel.ResumeLayout(false);
+            this.groupLevel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1928,6 +1974,10 @@
         private System.Windows.Forms.TextBox boxFrench;
         private System.Windows.Forms.GroupBox groupFrequency;
         private System.Windows.Forms.ToolStripMenuItem frenchTSMI;
+        private System.Windows.Forms.GroupBox groupLevel;
+        private System.Windows.Forms.TextBox boxLevel;
+        private System.Windows.Forms.Label labelLevel;
+        private System.Windows.Forms.ToolStripMenuItem photoSourcesTSMI;
     }
 }
 

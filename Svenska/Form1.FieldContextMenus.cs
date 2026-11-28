@@ -10,10 +10,6 @@ namespace Svenska
     {
         /* ---------------------- Field context menus (LesMots parity) ---------------------- */
 
-        private bool _entryBoxHoldsMemo;
-        private int _memoSourceId = -1;
-        private string _memoLoadedText = "";
-
         private void WireFieldContextMenus ()
         {
             ContextMenuStrip ctxSwedish = new ContextMenuStrip();
@@ -80,10 +76,14 @@ namespace Svenska
             miClearMemo.Click += delegate { ClearMemoForCurrentRow(); };
             ctxMemo.Items.Add(miSaveMemo);
             ctxMemo.Items.Add(miClearMemo);
+            AddClipboardMenuItems(ctxMemo, entryBox);
             entryBox.ContextMenuStrip = ctxMemo;
-            entryBox.Leave += entryBox_Leave;
-            boxSwedishPhrase.Leave += boxSwedishPhrase_Leave;
-            boxEnglishPhrase.Leave += boxEnglishPhrase_Leave;
+
+            ContextMenuStrip ctxLevel = new ContextMenuStrip();
+            ToolStripMenuItem miSaveLevel = new ToolStripMenuItem("Save Level");
+            miSaveLevel.Click += delegate { SaveLevelFromBox(); };
+            ctxLevel.Items.Add(miSaveLevel);
+            boxLevel.ContextMenuStrip = ctxLevel;
 
             deleteAllMemosTSMI.Click += deleteAllMemosToolStripMenuItem_Click;
         }
@@ -167,42 +167,6 @@ namespace Svenska
                 ApplyFunctionNameBoxes(true);
                 refreshButtons();
             }
-        }
-
-        private void boxSwedishPhrase_Leave (object sender, EventArgs e)
-        {
-            if (_showingDefinition)
-            {
-                if ((boxSwedishPhrase.Text ?? "") != CurrentField("Definition"))
-                    SaveSwedishDefinitionFromBox();
-            }
-            else if (_showingAntonym)
-            {
-                if ((boxSwedishPhrase.Text ?? "") != CurrentField("Antonym"))
-                    SaveAntonymFromBox();
-            }
-            else if ((boxSwedishPhrase.Text ?? "") != CurrentField("SPhrase"))
-                SaveSwedishPhraseFromBox();
-        }
-
-        private void boxEnglishPhrase_Leave (object sender, EventArgs e)
-        {
-            if ((boxEnglishPhrase.Text ?? "") != CurrentField("EPhrase"))
-                SaveEnglishPhraseFromBox();
-        }
-
-        private void entryBox_Leave (object sender, EventArgs e)
-        {
-            if (ActiveControl == buttonSearch) return;
-            PersistMemoFromEntryBox();
-        }
-
-        private void RememberMemoBaseline ()
-        {
-            DataRow row = GetCurrentSwedishDataRow();
-            _memoSourceId = row == null || row.IsNull("IDNum") ? -1 : Convert.ToInt32(row["IDNum"]);
-            _memoLoadedText = entryBox.Text ?? "";
-            _entryBoxHoldsMemo = true;
         }
 
         private DataRow FindSwedishRowById (int idNum)
@@ -481,24 +445,54 @@ namespace Svenska
             }
         }
 
-        /* ---------------------- Memo (entryBox) ---------------------- */
+        /* ---------------------- Level (debug, with Frequency) ---------------------- */
 
-        private void PersistMemoFromEntryBox ()
+        private void SaveLevelFromBox ()
         {
-            if (!_entryBoxHoldsMemo || _memoSourceId < 0) return;
-            string edited = entryBox.Text ?? "";
-            if (edited == _memoLoadedText) return;
-            if (SaveMemoTextToRow(_memoSourceId, edited))
-                _memoLoadedText = entryBox.Text ?? "";
+            if (!DataBaseExists || swedishBindingSource.Count == 0) return;
+            string current = CurrentField("sLevel");
+            string typed = (boxLevel.Text ?? "").Trim();
+            int level;
+            if (!int.TryParse(typed, out level) || level < 1 || level > 9)
+            {
+                MessageBox.Show(this, "Level must be an integer from 1 to 9.", "Save Level",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                boxLevel.Text = current;
+                return;
+            }
+            if (current == level.ToString())
+            {
+                boxLevel.Text = current;
+                return;
+            }
+            if (MessageBox.Show(this,
+                "Level changes affect Search and Random Review. After a level is changed, Search and Random Review will not work correctly until File → Sort SQL Database has been run. Closing and restarting Svenska is also recommended.\r\n\r\nSave this level?",
+                "Save Level",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning) != DialogResult.Yes)
+            {
+                boxLevel.Text = current;
+                return;
+            }
+            DataRow row = GetCurrentSwedishDataRow();
+            if (row == null) return;
+            row["sLevel"] = (byte)level;
+            if (!TryPersistSwedishChanges())
+            {
+                boxLevel.Text = CurrentField("sLevel");
+                return;
+            }
+            boxLevel.Text = level.ToString();
         }
+
+        /* ---------------------- Memo (entryBox) ---------------------- */
 
         private void SaveMemoFromEntryBox ()
         {
             if (!DataBaseExists || swedishBindingSource.Count == 0) return;
             DataRow row = GetCurrentSwedishDataRow();
             if (row == null || row.IsNull("IDNum")) return;
-            if (SaveMemoTextToRow(Convert.ToInt32(row["IDNum"]), entryBox.Text ?? ""))
-                RememberMemoBaseline();
+            SaveMemoTextToRow(Convert.ToInt32(row["IDNum"]), entryBox.Text ?? "");
         }
 
         private bool SaveMemoTextToRow (int idNum, string temp)
@@ -551,24 +545,6 @@ namespace Svenska
             try
             {
                 if (!DataBaseExists || swedishBindingSource.Count == 0) return;
-
-                DataRow currentRow = GetCurrentSwedishDataRow();
-                if (currentRow != null && !IsInSearchMode())
-                {
-                    string temp = entryBox.Text ?? "";
-                    if (temp.Length > C.MaxMemoLength)
-                    {
-                        temp = temp.Substring(0, C.MaxMemoLength);
-                        entryBox.Text = temp;
-                        MessageBox.Show(this,
-                            "Memo truncated. Max Length " + C.MaxMemoLength.ToString() + " exceeded.",
-                            "Svenska", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    if (temp.Length == 0)
-                        currentRow["Memo"] = DBNull.Value;
-                    else
-                        currentRow["Memo"] = temp;
-                }
 
                 Directory.CreateDirectory(rootdir);
                 UserMediaPaths.EnsureUserFolders(rootdir);
