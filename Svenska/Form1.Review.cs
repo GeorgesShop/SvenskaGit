@@ -166,6 +166,7 @@ namespace Svenska
             user3TSMI.Click += user3TSMI_Click;
             user4TSMI.Click += user4TSMI_Click;
             user5TSMI.Click += user5TSMI_Click;
+            clearUserDataTSMI.Click += clearUserDataTSMI_Click;
             // Display-only: keep enabled so text is not grayed; no Click handler changes state.
             SetUserNum(_currentUserNum);
         }
@@ -193,6 +194,7 @@ namespace Svenska
 
             // LesMots/Suomi: show the digit beside the User menu (menuUserBox.Text = N).
             buttonUserNumber.Text = userNum.ToString();
+            clearUserDataTSMI.Text = "Clear User " + userNum.ToString() + " Data";
             userStudyItemsTSMI.Text = _reviewUserColumn + " MY Study Items";
 
             if (!_suppressUserSwitchSave && switching)
@@ -207,6 +209,31 @@ namespace Svenska
                 refreshBoxes(false);
                 refreshButtons();
             }
+        }
+
+        private void clearUserDataTSMI_Click (object sender, EventArgs e)
+        {
+            if (!DataBaseExists || !svenskaDataSet.Swedish.Columns.Contains(_reviewUserColumn)) return;
+            string title = "Clear User " + _currentUserNum.ToString() + " Data";
+            if (MessageBox.Show(this,
+                "Clear Known and study marks for User " + _currentUserNum.ToString() + "?",
+                title,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
+
+            Validate();
+            swedishBindingSource.EndEdit();
+            string column = _reviewUserColumn;
+            foreach (DataRow row in svenskaDataSet.Swedish.Rows)
+            {
+                if (row.RowState == DataRowState.Deleted) continue;
+                string mark = FieldText(row[column]);
+                if (mark.Length == 0 || mark == "0") continue;
+                row[column] = (byte)0;
+            }
+            if (TryPersistSwedishChanges())
+                ApplyKnownButtonColor();
         }
 
         private void user1TSMI_Click (object sender, EventArgs e) { SetUserNum(1); }

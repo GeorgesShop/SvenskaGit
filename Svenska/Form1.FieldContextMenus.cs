@@ -62,8 +62,11 @@ namespace Svenska
             boxSwedishPhrase.ContextMenuStrip = ctxSwedishPhrase;
 
             ContextMenuStrip ctxEnglishPhrase = new ContextMenuStrip();
+            ToolStripMenuItem miSaveIpaSwedishEnglish = new ToolStripMenuItem("Save IPA, Swedish Phrase and English Phrase");
+            miSaveIpaSwedishEnglish.Click += delegate { SaveIpaSwedishAndEnglishPhrases(); };
             ToolStripMenuItem miSaveEPhrase = new ToolStripMenuItem("Save English Phrase");
             miSaveEPhrase.Click += delegate { SaveEnglishPhraseFromBox(); };
+            ctxEnglishPhrase.Items.Add(miSaveIpaSwedishEnglish);
             ctxEnglishPhrase.Items.Add(miSaveEPhrase);
             AddClipboardMenuItems(ctxEnglishPhrase, boxEnglishPhrase);
             boxEnglishPhrase.ContextMenuStrip = ctxEnglishPhrase;
@@ -429,6 +432,49 @@ namespace Svenska
                 refreshBoxes(false);
                 refreshButtons();
             }
+        }
+
+        private void SaveIpaSwedishAndEnglishPhrases ()
+        {
+            if (!DataBaseExists || swedishBindingSource.Count == 0) return;
+            if (!svenskaDataSet.Swedish.Columns.Contains("IPA")
+                || !svenskaDataSet.Swedish.Columns.Contains("SPhrase")
+                || !svenskaDataSet.Swedish.Columns.Contains("EPhrase"))
+            {
+                MessageBox.Show(this, "IPA, SPhrase, or EPhrase is not in the Swedish table.", "Svenska",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string ipa = textBoxIPA.Text.Replace("’", "\'").Replace("\u2018", "\'");
+            ipa = TruncateField(ipa, C.MaxIPALength);
+            // Definition/Antonym share this box. Do not write that overlay into SPhrase.
+            string sPhrase = (_showingDefinition || _showingAntonym)
+                ? CurrentField("SPhrase")
+                : TruncateField(StripLineForSave(boxSwedishPhrase.Text), C.MaxPhraseLength);
+            string ePhrase = TruncateField(StripLineForSave(boxEnglishPhrase.Text), C.MaxPhraseLength);
+
+            Validate();
+            swedishBindingSource.EndEdit();
+            DataRow row = GetCurrentSwedishDataRow();
+            if (row == null) return;
+            row["IPA"] = ipa.Length == 0 ? (object)DBNull.Value : ipa;
+            row["SPhrase"] = sPhrase.Length == 0 ? (object)DBNull.Value : sPhrase;
+            row["EPhrase"] = ePhrase.Length == 0 ? (object)DBNull.Value : ePhrase;
+            if (!TryPersistSwedishChanges()) return;
+
+            _addingIpa = false;
+            _addingSwedishPhrase = false;
+            _addingEnglishPhrase = false;
+            _ipaRevealedByClick = CurrentRowHasIpa();
+            textBoxIPA.Text = FieldText(ipa);
+            if (!_showingDefinition && !_showingAntonym)
+                boxSwedishPhrase.Text = sPhrase;
+            boxEnglishPhrase.Text = ePhrase;
+            UpdateIpaCompanionButton();
+            UpdatePhraseCompanionButtons();
+            refreshBoxes(false);
+            refreshButtons();
         }
 
         private void SaveEnglishPhraseFromBox ()

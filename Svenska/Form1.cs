@@ -52,7 +52,7 @@ namespace Svenska
         WindowsMediaPlayer wplayer = new WindowsMediaPlayer();
         readonly ToolTip toolTipCodes = new ToolTip();
 
-        static readonly Color PictureAvailableColor = Color.Yellow;
+        static readonly Color PictureAvailableColor = Color.LightGreen;
 
         public SvenskaForm1 ()
         {
@@ -63,6 +63,8 @@ namespace Svenska
             WireSearchMenus();
             WireReviewMenus();
             WireUserMenus();
+            WireHelpMenus();
+            swedishBindingSource.CurrentChanged += swedishBindingSource_CurrentChanged;
             buttonFrench.Click += buttonFrench_Click;
             buttonKnown.Click += buttonKnown_Click;
             FormClosing += SvenskaForm1_MainFormClosing;
@@ -345,6 +347,7 @@ namespace Svenska
 
         private void ApplySwedishPhraseVisibility (bool showAll)
         {
+            if (showAllTSMI.Checked) showAll = true;
             bool debug = DebugModeTSMI.Checked;
             bool menuWants = swedishPhrasesTSMI.Checked || showAll || debug;
             bool hasPhrase = CurrentRowHasSwedishPhrase();
@@ -362,32 +365,35 @@ namespace Svenska
                 return;
             }
 
-            boxSwedishPhrase.Text = CurrentField("SPhrase");
+            // Keep a typed phrase until Previous/Next (which clears the add flag) or Save.
             if (_addingSwedishPhrase && !hasPhrase)
             {
                 boxSwedishPhrase.Visible = true;
                 return;
             }
+            boxSwedishPhrase.Text = CurrentField("SPhrase");
             // Display Swedish Phrases: show only when checked AND data exists (or Show All / Debug).
             boxSwedishPhrase.Visible = menuWants && hasPhrase;
         }
 
         private void ApplyEnglishPhraseVisibility (bool showAll)
         {
+            if (showAllTSMI.Checked) showAll = true;
             bool debug = DebugModeTSMI.Checked;
             bool menuWants = englishPhrasesTSMI.Checked || showAll || debug;
             bool hasPhrase = CurrentRowHasEnglishPhrase();
-            boxEnglishPhrase.Text = CurrentField("EPhrase");
             if (_addingEnglishPhrase && !hasPhrase)
             {
                 boxEnglishPhrase.Visible = true;
                 return;
             }
+            boxEnglishPhrase.Text = CurrentField("EPhrase");
             boxEnglishPhrase.Visible = menuWants && hasPhrase;
         }
 
         private void ApplyIpaVisibility (bool showAll)
         {
+            if (showAllTSMI.Checked) showAll = true;
             bool debug = DebugModeTSMI.Checked;
             bool hasIpa = CurrentRowHasIpa();
             textBoxIPA.Text = CurrentField("IPA");
@@ -410,11 +416,19 @@ namespace Svenska
             string pictoshow = UserMediaPaths.ResolveDisplayPhotoPath(
                 rootdir, CurrentField("French"));
             JPGExists = File.Exists(pictoshow);
+            ApplyShowPictureButton();
+            return pictoshow;
+        }
+
+        /// <summary>
+        /// Light green and enabled whenever a photo file exists, for every user, Known or not.
+        /// </summary>
+        private void ApplyShowPictureButton ()
+        {
             buttonPhoto.Enabled = JPGExists;
             buttonPhoto.UseVisualStyleBackColor = false;
-            // Yellow only on Show Picture (under pictureBox1) — not on Display menu items.
+            buttonPhoto.ForeColor = SystemColors.ControlText;
             buttonPhoto.BackColor = JPGExists ? PictureAvailableColor : Color.AliceBlue;
-            return pictoshow;
         }
 
         private void CheckSoundFiles ()
@@ -446,9 +460,35 @@ namespace Svenska
             }
             catch
             {
-                buttonPhoto.Enabled = false;
                 JPGExists = false;
+                ApplyShowPictureButton();
             }
+        }
+
+        private bool _updatingPicture;
+
+        private void UpdatePictureForCurrentRow ()
+        {
+            if (_updatingPicture) return;
+            _updatingPicture = true;
+            try
+            {
+                CheckJPG();
+                bool show = showAllTSMI.Checked || DebugModeTSMI.Checked
+                    || plusPictureTSMI.Checked || pictureOnlyTSMI.Checked;
+                if (show && JPGExists) ShowPicture();
+                else HidePicture();
+            }
+            finally
+            {
+                _updatingPicture = false;
+            }
+        }
+
+        private void swedishBindingSource_CurrentChanged (object sender, EventArgs e)
+        {
+            if (!DataBaseExists) return;
+            UpdatePictureForCurrentRow();
         }
 
         private void HidePicture ()
@@ -535,6 +575,7 @@ namespace Svenska
 
         private void refreshBoxes (bool showAll)
         {
+            if (showAllTSMI.Checked) showAll = true;
             bool debug = DebugModeTSMI.Checked;
             boxSwedishWord.Visible = swedishTextTSMI.Checked || showAll || debug;
             boxEnglishWord.Visible = englishTextTSMI.Checked || showAll || debug;
@@ -542,7 +583,6 @@ namespace Svenska
             ApplyEnglishPhraseVisibility(showAll);
             ApplyIpaVisibility(showAll);
             ApplySwedishPhraseVisibility(showAll);
-            CheckJPG();
             ApplyFrenchVisibility(showAll);
 
             bool showFunctions = functionsTSMI.Checked || showAll;
@@ -568,14 +608,7 @@ namespace Svenska
             }
 
             CheckSoundFiles();
-
-            if (showAll || debug || plusPictureTSMI.Checked || pictureOnlyTSMI.Checked)
-            {
-                if (JPGExists) ShowPicture();
-                else HidePicture();
-            }
-            else if (!plusPictureTSMI.Checked && !pictureOnlyTSMI.Checked)
-                HidePicture();
+            UpdatePictureForCurrentRow();
 
             // Play-on-arrive only (gated by BindingSource position); colors already updated above.
             AutoPlayArrivalAudio(false);
@@ -633,6 +666,9 @@ namespace Svenska
                 bindingNavigatorMovePreviousItem.Enabled = false;
                 bindingNavigatorMoveNextItem.Enabled = false;
                 buttonPhoto.Enabled = false;
+                buttonPhoto.UseVisualStyleBackColor = false;
+                buttonPhoto.BackColor = Color.AliceBlue;
+                buttonPhoto.ForeColor = SystemColors.ControlText;
                 button15.Enabled = false;
                 button15.BackColor = Color.AliceBlue;
                 button15.ForeColor = SystemColors.ControlText;
@@ -691,6 +727,7 @@ namespace Svenska
 
         private void ApplyFrenchVisibility (bool showAll)
         {
+            if (showAllTSMI.Checked) showAll = true;
             bool frenchUi = frenchTSMI.Checked || showAll || DebugModeTSMI.Checked;
             buttonFrench.Visible = frenchUi;
             boxFrench.Text = CurrentField("French");
@@ -699,6 +736,7 @@ namespace Svenska
 
         private void ApplyFrequencyVisibility (bool showAll)
         {
+            if (showAllTSMI.Checked) showAll = true;
             bool show = showFrequencyTSMI.Checked || showAll || DebugModeTSMI.Checked;
             groupFrequency.Visible = show;
             boxFrequency.Visible = show;
@@ -843,14 +881,22 @@ namespace Svenska
 
         private void buttonShowAll_Click (object sender, EventArgs e)
         {
-            ClearTransientRevealState();
-            refreshBoxes(true);
-            refreshButtons();
+            ToggleShowAll();
         }
 
         private void showAllTSMI_Click (object sender, EventArgs e)
         {
-            buttonShowAll_Click(sender, e);
+            ToggleShowAll();
+        }
+
+        /// <summary>
+        /// Show All stays checked for this session and is part of the user display profile.
+        /// </summary>
+        private void ToggleShowAll ()
+        {
+            showAllTSMI.Checked = !showAllTSMI.Checked;
+            refreshBoxes(showAllTSMI.Checked);
+            refreshButtons();
         }
 
         /* ---------------------------------- Reveal buttons --------------------------------- */
@@ -914,15 +960,23 @@ namespace Svenska
 
         private void buttonSPhrase_Click (object sender, EventArgs e)
         {
+            bool keepDraft = _addingSwedishPhrase && !CurrentRowHasSwedishPhrase();
             ClearDefinitionAntonymDisplay();
             string phrase = CurrentField("SPhrase");
-            boxSwedishPhrase.Text = phrase;
+            if (!keepDraft)
+                boxSwedishPhrase.Text = phrase;
 
             // Play Phrases audio even when there is no SPhrase text (box stays hidden).
             if (PhraseAudioExists)
                 PlayPhraseAudio();
 
-            if (phrase != "")
+            if (keepDraft)
+            {
+                _addingSwedishPhrase = true;
+                boxSwedishPhrase.Visible = true;
+                boxSwedishPhrase.Focus();
+            }
+            else if (phrase != "")
             {
                 _addingSwedishPhrase = false;
                 boxSwedishPhrase.Visible = true;
@@ -944,17 +998,15 @@ namespace Svenska
 
         private void buttonEPhrase_Click (object sender, EventArgs e)
         {
-            if (_showingDefinition)
-            {
-                boxSwedishPhrase.Text = "";
-                boxSwedishPhrase.Visible = false;
-            }
+            bool keepEnglishDraft = _addingEnglishPhrase && !CurrentRowHasEnglishPhrase();
             ClearDefinitionAntonymDisplay();
             // Restore SPhrase visibility from Display menu after clearing Def overlay.
+            // An unsaved Swedish phrase stays in the box until Previous/Next or Save.
             ApplySwedishPhraseVisibility(false);
 
             string phrase = CurrentField("EPhrase");
-            boxEnglishPhrase.Text = phrase;
+            if (!keepEnglishDraft)
+                boxEnglishPhrase.Text = phrase;
             boxEnglishPhrase.Visible = true;
             if (phrase == "")
             {
@@ -1058,7 +1110,7 @@ namespace Svenska
 
         private void swedishTextTSMI_Click (object sender, EventArgs e)
         {
-            boxSwedishWord.Visible = swedishTextTSMI.Checked;
+            boxSwedishWord.Visible = swedishTextTSMI.Checked || showAllTSMI.Checked || DebugModeTSMI.Checked;
             ApplyIpaVisibility(false);
         }
 
@@ -1092,7 +1144,7 @@ namespace Svenska
 
         private void englishTextTSMI_Click (object sender, EventArgs e)
         {
-            boxEnglishWord.Visible = englishTextTSMI.Checked;
+            boxEnglishWord.Visible = englishTextTSMI.Checked || showAllTSMI.Checked || DebugModeTSMI.Checked;
             if (englishTextTSMI.Checked)
             {
                 plusPictureTSMI.Checked = true;
@@ -1110,13 +1162,13 @@ namespace Svenska
 
         private void functionsTSMI_Click (object sender, EventArgs e)
         {
-            ApplyFunctionNameBoxes(functionsTSMI.Checked);
+            ApplyFunctionNameBoxes(functionsTSMI.Checked || showAllTSMI.Checked);
         }
 
         private void showMemosTSMI_Click (object sender, EventArgs e)
         {
             if (IsInSearchMode()) return;
-            if (showMemosTSMI.Checked || DebugModeTSMI.Checked)
+            if (showMemosTSMI.Checked || DebugModeTSMI.Checked || showAllTSMI.Checked)
             {
                 entryBox.Visible = true;
                 entryBox.Text = CurrentField("Memo");
@@ -1131,11 +1183,8 @@ namespace Svenska
             {
                 speechOnlyTSMI.Checked = false;
                 pictureOnlyTSMI.Checked = false;
-                if (JPGExists) ShowPicture();
-                else HidePicture();
             }
-            else if (!pictureOnlyTSMI.Checked)
-                HidePicture();
+            UpdatePictureForCurrentRow();
         }
 
         private void pictureOnlyTSMI_Click (object sender, EventArgs e)
@@ -1171,9 +1220,77 @@ namespace Svenska
             refreshSQLDataTSMI.Visible = debug;
             showFrequencyTSMI.Visible = debug;
             SessionPersistSearchChoicesTSMI.Visible = debug;
-            // Accept "to " stays on when hidden. Debug only reveals the switch.
-            accepttoForVerbsTSMI.Visible = debug;
-            accepttoForVerbsTSMI.Enabled = debug;
+            photoSourcesTSMI.Visible = debug;
+            ApplyAcceptToForVerbsVisibility();
+        }
+
+        /// <summary>
+        /// Accept "to " for verbs is an English-search switch. The check stays put while hidden.
+        /// </summary>
+        private void ApplyAcceptToForVerbsVisibility ()
+        {
+            bool english = englishSearchTSMI.Checked || radioButtonE.Checked;
+            accepttoForVerbsTSMI.Visible = english;
+            accepttoForVerbsTSMI.Enabled = english;
+        }
+
+        private void WireHelpMenus ()
+        {
+            readMeTSMI.Click += delegate { ShowProjectTextFile("Readme.txt", readMeTSMI.Text); };
+            knownBugsTSMI.Click += delegate { ShowProjectTextFile("Known Bugs.txt", knownBugsTSMI.Text); };
+            umlautTSMI.Click += delegate { ShowProjectTextFile("Umlaut.txt", umlautTSMI.Text); };
+        }
+
+        private static string ResolveProjectTextFile (string fileName)
+        {
+            string[] candidates = new string[] {
+                Path.Combine(Application.StartupPath, fileName),
+                Path.GetFullPath(Path.Combine(Application.StartupPath, @"..\..", fileName)),
+                Path.GetFullPath(Path.Combine(Application.StartupPath, @"..\..\..", fileName))
+            };
+            foreach (string path in candidates)
+            {
+                if (File.Exists(path)) return path;
+            }
+            return null;
+        }
+
+        private void ShowProjectTextFile (string fileName, string title)
+        {
+            string path = ResolveProjectTextFile(fileName);
+            if (path == null)
+            {
+                MessageBox.Show(this, fileName + " was not found.", title,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            string text;
+            try { text = File.ReadAllText(path); }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not open " + fileName + ":\n" + ex.Message, title,
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (Form dlg = new Form())
+            {
+                dlg.Text = title;
+                dlg.StartPosition = FormStartPosition.CenterParent;
+                dlg.MinimizeBox = false;
+                dlg.ShowInTaskbar = false;
+                dlg.ClientSize = new Size(720, 480);
+                TextBox box = new TextBox();
+                box.Multiline = true;
+                box.ReadOnly = true;
+                box.ScrollBars = ScrollBars.Both;
+                box.WordWrap = true;
+                box.Dock = DockStyle.Fill;
+                box.Font = new Font("Segoe UI", 10f);
+                box.Text = text ?? "";
+                dlg.Controls.Add(box);
+                dlg.ShowDialog(this);
+            }
         }
 
         private void ApplySqlMaintenanceGates ()

@@ -73,6 +73,7 @@ namespace Svenska
             FormClosing += SvenskaForm1_SearchFormClosing;
             SyncSearchOptionMenus();
             ApplyUmlautChoicesEnabled();
+            ApplyAcceptToForVerbsVisibility();
             UpdateSearchEndMenuVisibility();
         }
 
@@ -263,6 +264,7 @@ namespace Svenska
                 Properties.Settings.Default.Save();
             }
             ApplyUmlautChoicesEnabled();
+            ApplyAcceptToForVerbsVisibility();
         }
 
         private void radioButtonS_CheckedChanged(object sender, EventArgs e)
@@ -279,6 +281,7 @@ namespace Svenska
                 _syncingSearchLanguageUi = false;
             }
             ApplyUmlautChoicesEnabled();
+            ApplyAcceptToForVerbsVisibility();
         }
 
         private void radioButtonE_CheckedChanged(object sender, EventArgs e)
@@ -295,6 +298,7 @@ namespace Svenska
                 _syncingSearchLanguageUi = false;
             }
             ApplyUmlautChoicesEnabled();
+            ApplyAcceptToForVerbsVisibility();
         }
 
         private void radioButtonID_CheckedChanged(object sender, EventArgs e)
